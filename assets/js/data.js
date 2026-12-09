@@ -25,7 +25,7 @@ window.ELIANA = {
                subs: { midi: "מידי", maxi: "מקסי", evening: "ערב ואירועים", everyday: "יום-יום" } },
     skirts:  { name: "חצאיות",     desc: "חצאיות בגזרות נקיות ובאורכים צנועים.", mood: "assets/img/w271249-01.webp",
                subs: { midi: "מידי", maxi: "מקסי" } },
-    shirts:  { name: "חולצות",     desc: "חולצות, סריגים ושכבות לחורף.", img: "assets/img/dress-beige-front.webp", mood: "assets/img/w271261-01.webp",
+    shirts:  { name: "חולצות",     desc: "חולצות, סריגים ושכבות לחורף.", img: "assets/img/dress-beige-front.webp", mood: "assets/img/w271044-01.webp",
                subs: { tops: "חולצות", knit: "סריגים וקרדיגנים" } },
     all:     { name: "כל הפריטים", desc: "כל מה שיש כרגע בחנות, במקום אחד.", img: "assets/img/dress-beige-front.webp" }
   },
