@@ -790,7 +790,7 @@
   var m = document.querySelectorAll(".split-media");
   m.forEach(function (e) { e.classList.add("rv-img"); });
   if ("IntersectionObserver" in window && m.length) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .2 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .05, rootMargin: "0px 0px -6% 0px" });
     m.forEach(function (e) { io.observe(e); });
   } else m.forEach(function (e) { e.classList.add("in"); });
   var last = null;
