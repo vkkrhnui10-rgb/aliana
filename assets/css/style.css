@@ -1753,3 +1753,11 @@ html.anim .club-card.drop::before{animation:ccFrame 1.2s .18s cubic-bezier(.22,1
 .band{margin:clamp(40px,6vw,88px) auto 0;width:min(100% - 2*var(--pad),1240px)}
 @media (max-width:980px){.band{aspect-ratio:4/5;height:auto;margin-top:44px}.band img{object-position:50% 30%}}
 .band::after{background:linear-gradient(to top,rgba(30,20,18,.6) 0,rgba(30,20,18,.22) 38%,rgba(30,20,18,0) 62%)}
+
+/* floating WhatsApp (left side) */
+.wa-fab{position:fixed;left:16px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -8px rgba(37,211,102,.7),0 2px 8px rgba(0,0,0,.15);transition:transform .3s var(--ease),box-shadow .3s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+body[data-page="product"] .wa-fab{bottom:88px}
+@media (max-width:640px){.wa-fab{width:52px;height:52px;left:12px;bottom:14px}.wa-fab svg{width:28px;height:28px}}
+@media print{.wa-fab{display:none}}
