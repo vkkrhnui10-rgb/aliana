@@ -1720,3 +1720,13 @@ body[data-page="home"] .hero-kicker,body[data-page="home"] .hero-copy h1,body[da
 
 /* wishlist heart: no white circle behind it */
 body[data-page="shop"] .wish,.wish{background:transparent !important;box-shadow:none !important;border-radius:0}
+
+/* hero text entrance: soft staggered fade-up (text only, the photo stays still) */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  html.anim .hero-slide.is-on .hero-copy>*{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+  html.anim .hero-slide.is-on .hero-copy>:nth-child(1){animation-delay:.2s}
+  html.anim .hero-slide.is-on .hero-copy>:nth-child(2){animation-delay:.35s}
+  html.anim .hero-slide.is-on .hero-copy>:nth-child(3){animation-delay:.5s}
+  html.anim .hero-slide.is-on .hero-copy>:nth-child(4){animation-delay:.65s}
+}
