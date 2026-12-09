@@ -1733,3 +1733,9 @@ body[data-page="shop"] .wish,.wish{background:transparent !important;box-shadow:
 
 /* catalog page title: extra thin */
 body[data-page="shop"] #shop-title{font-weight:200;letter-spacing:.01em}
+
+/* infinite scroll: quiet loader instead of counter + button */
+.more{padding:36px 0 12px;min-height:60px}
+.more-dot{width:22px;height:22px;border:1.5px solid var(--line);border-top-color:var(--rose);border-radius:50%;animation:morespin .9s linear infinite}
+@keyframes morespin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.more-dot{animation:none}}

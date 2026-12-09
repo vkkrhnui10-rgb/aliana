@@ -507,7 +507,15 @@
       af.innerHTML = chips.map(function (x) { return '<button type="button" class="af-c" data-rm="' + esc(x[1]) + '">' + esc(x[0]) + ic("close", "icon-sm") + "</button>"; }).join("") + (chips.length > 1 ? '<button type="button" class="link" data-clear>ניקוי הכול</button>' : "");
     }
     function resetF() { F.sizes = []; F.colors = []; F.min = null; F.max = null; F.sale = false; F.nw = false; paintF(); list(); }
-    var shown = 0;
+    var shown = 0, step = 8, curL = [], moIO = null;
+    function loadMore() {
+      if (shown >= curL.length) return;
+      var g = $("#shop-grid"), before = shown, mo = $("#more");
+      shown = Math.min(curL.length, shown + step);
+      g.insertAdjacentHTML("beforeend", curL.slice(before, shown).map(card).join(""));
+      if (mo) { mo.hidden = shown >= curL.length; if (mo.hidden) mo.innerHTML = ""; else if (moIO) { moIO.unobserve(mo); moIO.observe(mo); } }
+      reveal();
+    }
     function list(keep) {
       if (!keep) shown = 0;
       var L = D.products.filter(function (p) {
@@ -537,14 +545,19 @@
                  : c === "skirts" ? "<p>החצאיות בדרך אלינו. בינתיים אפשר להציץ בשמלות.</p><a class=\"link\" href=\"shop.html?c=dresses\">לשמלות</a>"
                  : "<p>אין כרגע פריטים בקטגוריה הזו.</p><a class=\"link\" href=\"shop.html?c=all\">לכל הפריטים</a>") + "</div>";
       } else {
-        var step = +params.get("pp") || (innerWidth > 980 ? 12 : 8);
+        step = +params.get("pp") || (innerWidth > 980 ? 12 : 8);
+        if (!("IntersectionObserver" in window)) shown = L.length;
         if (shown < step) shown = step;
+        curL = L;
         g.innerHTML = L.slice(0, shown).map(card).join("");
         var mo = $("#more");
-        if (!mo) { mo = document.createElement("div"); mo.id = "more"; mo.className = "more"; g.parentNode.insertBefore(mo, g.nextSibling); mo.addEventListener("click", function (e) { if (!e.target.closest("[data-more]")) return; var before = shown; shown += step; list(true); var nc = $$(".card", $("#shop-grid"))[before]; if (nc) { var l = $("a", nc); if (l) l.focus({ preventScroll: true }); } }); }
-        var rest = L.length - Math.min(shown, L.length);
-        mo.hidden = !rest;
-        mo.innerHTML = rest ? "<p>מוצגים " + Math.min(shown, L.length) + " מתוך " + L.length + '</p><i><u style="width:' + Math.round(Math.min(shown, L.length) / L.length * 100) + '%"></u></i><button type="button" class="btn btn-ghost" data-more>טעינת עוד</button>' : "";
+        if (!mo) {
+          mo = document.createElement("div"); mo.id = "more"; mo.className = "more"; g.parentNode.insertBefore(mo, g.nextSibling);
+          if ("IntersectionObserver" in window) { moIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) loadMore(); }, { rootMargin: "700px 0px" }); moIO.observe(mo); }
+        }
+        mo.hidden = shown >= L.length;
+        mo.innerHTML = mo.hidden ? "" : '<span class="more-dot" aria-hidden="true"></span>';
+        if (moIO) { moIO.unobserve(mo); moIO.observe(mo); }
       }
       reveal();
     }
