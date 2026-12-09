@@ -1672,3 +1672,9 @@ body[data-page="home"] .split-media>.split-inset{top:auto;height:auto;inset-inli
   body[data-page="home"] .hero-copy .link{border-bottom-color:#fff}
   body[data-page="home"] .hero-copy h1{font-weight:300}
 }
+
+/* split: fit the screen on laptops */
+@media (min-width:981px){
+  body[data-page="home"] .split{width:min(100% - 2*var(--pad),1100px)}
+  body[data-page="home"] .split-media{aspect-ratio:auto;height:clamp(360px,64vh,540px);max-height:none}
+}

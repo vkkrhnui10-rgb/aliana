@@ -6,7 +6,7 @@ window.ELIANA = {
   social: { instagram: "", facebook: "" },
   // promo popup (edit freely). Change "id" to show it again to everyone who closed the previous one.
   popup: {
-    enabled: true,
+    enabled: false,
     id: "winter-1",
     delaySeconds: 8,
     image: "assets/img/mood-seated.webp",
