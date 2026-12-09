@@ -394,11 +394,12 @@
     $$(".rv", g).forEach(function (el) { el.classList.add("in"); });
   }
   function wishGet() { try { return JSON.parse(localStorage.getItem("eliana-wish") || "[]"); } catch (x) { return []; } }
+  function sm(u) { return u.replace(/\.webp$/, "-s.webp"); }
   function card(p) {
     var two = p.images.length > 1, out = !totalStock(p);
     return '<article class="card rv"><a class="card-media" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' +
-      '<img class="main' + (two ? "" : " solo") + '" src="' + p.images[0] + '" alt="' + esc(p.name) + '" loading="lazy" width="320" height="480">' +
-      (two ? '<img class="alt" src="' + p.images[1] + '" alt="" loading="lazy" width="320" height="480">' : "") +
+      '<img class="main' + (two ? "" : " solo") + '" src="' + p.images[0] + '" srcset="' + sm(p.images[0]) + ' 480w, ' + p.images[0] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="' + esc(p.name) + '" loading="lazy" width="320" height="480">' +
+      (two ? '<img class="alt" src="' + p.images[1] + '" srcset="' + sm(p.images[1]) + ' 480w, ' + p.images[1] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="" loading="lazy" width="320" height="480">' : "") +
       '<button class="wish' + (wishGet().indexOf(String(p.id)) > -1 ? " on" : "") + '" type="button" data-wish="' + p.id + '" aria-pressed="' + (wishGet().indexOf(String(p.id)) > -1) + '" aria-label="שמירה למועדפים: ' + esc(p.name) + '">' + ic("heart") + "</button>" +
       (out ? '<span class="badge out">אזל</span>' : p.oldPrice ? '<span class="badge sale"><i>SALE</i>-' + Math.round((1 - p.price / p.oldPrice) * 100) + '%</span>' : p.isNew ? '<span class="badge">NEW</span>' : "") + "</a>" +
       '<div class="card-info"><a class="card-name" href="product.html?id=' + p.id + '">' + esc(p.name) + "</a>" +
@@ -767,4 +768,24 @@
       setTimeout(function () { if (!anyOpen()) { store.set("eliana-pop", PO.id); openModal("pop"); } }, (PO.delaySeconds || 8) * 1000);
     }
   });
+})();
+
+/* motion polish: header shadow on scroll, image reveals, cart count bump */
+(function () {
+  var h = document.querySelector(".hdr");
+  if (h) { var f = function () { h.classList.toggle("scrolled", window.scrollY > 40); }; addEventListener("scroll", f, { passive: true }); f(); }
+  var m = document.querySelectorAll(".split-media");
+  m.forEach(function (e) { e.classList.add("rv-img"); });
+  if ("IntersectionObserver" in window && m.length) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .2 });
+    m.forEach(function (e) { io.observe(e); });
+  } else m.forEach(function (e) { e.classList.add("in"); });
+  var last = null;
+  new MutationObserver(function () {
+    document.querySelectorAll(".count[data-cart]").forEach(function (c) {
+      var n = +c.getAttribute("data-n") || 0;
+      if (last !== null && n > last) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+      last = n;
+    });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-n"] });
 })();
