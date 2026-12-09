@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פריט | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="פרטי הפריט, מידות ומלאי.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="product">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<div class="crumbs-wrap"><nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page"><span id=crumb-cat-wrap><a id=crumb-cat href=shop.html>שמלות</a></span></span><span aria-hidden="true">/</span><span aria-current="page"><span id=crumb-cur></span></span></nav></div>
+<div class="pdp">
+  <div class="gwrap"><div class="gallery" id="gallery"></div><span class="g-count" id="g-count" aria-hidden="true"></span><button class="g-nav" data-d="p" type="button" aria-label="לתמונה הקודמת" data-icon="chev"></button><button class="g-nav" data-d="n" type="button" aria-label="לתמונה הבאה" data-icon="chev"></button><button class="g-expand" id="g-expand" type="button" aria-label="הגדלת תמונה" data-icon="expand"></button><div class="dots" id="dots" aria-hidden="true"></div></div>
+  <div class="buy" id="buy"></div>
+</div>
+</div>
+<section class="sec wrap" aria-labelledby="rel-h">
+  <div class="sec-head"><h2 id="rel-h">אולי תאהבי גם</h2></div>
+  <div class="row-scroll" id="related"></div>
+</section>
+<div class="zoom" id="zoom" role="dialog" aria-label="תמונה מוגדלת"></div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

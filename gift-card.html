@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כרטיס מתנה | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="כרטיס מתנה של Eliana, נשלח במייל.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="gift">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page">כרטיס מתנה</span></nav>
+<div class="gift" style="padding-block:24px var(--sec)">
+  <div class="gift-card rv"><img src="assets/brand/logo.svg" alt="Eliana"><span>כרטיס מתנה</span></div>
+  <form class="form" data-demo="כרטיס המתנה נוסף. החנות במצב תצוגה, הרכישה תעבוד אחרי חיבור התשלום.">
+    <div><h1 style="font-size:var(--fs-h1)">כרטיס מתנה</h1><p class="note" style="margin-top:10px">כשלא בטוחים מה לבחור: מקבלת המתנה בוחרת בעצמה. הקוד נשלח במייל ואפשר לממש אותו בתשלום.</p></div>
+    <fieldset class="fieldset"><legend>סכום</legend><div class="amounts"><button type="button" class="chip" aria-pressed="false">200 ₪</button><button type="button" class="chip" aria-pressed="true">300 ₪</button><button type="button" class="chip" aria-pressed="false">500 ₪</button><button type="button" class="chip" aria-pressed="false">סכום אחר</button></div></fieldset>
+    <fieldset class="fieldset"><legend>למי נשלח?</legend>
+      <div class="f2"><div class="field"><label for="g-n">שם מקבלת המתנה</label><input id="g-n" required></div><div class="field"><label for="g-e">המייל שלה</label><input id="g-e" type="email" required></div></div>
+      <div class="field"><label for="g-m">ברכה אישית</label><textarea id="g-m" style="min-height:96px"></textarea></div>
+      <div class="field"><label for="g-d">מתי לשלוח?</label><input id="g-d" type="date"></div>
+    </fieldset>
+    <button class="btn btn-block"><span data-icon="gift"></span>הוספה לסל</button>
+  </form>
+</div></div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>החשבון שלי | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="כניסה לחשבון והצטרפות למועדון של Eliana.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page">החשבון שלי</span></nav><header class="page-head"><h1>החשבון שלי</h1></header>
+<div id="acc-root"><div class="auth" style="padding-bottom:var(--sec)">
+  <form class="panel" id="login-form">
+    <h2>כניסה</h2>
+    <div class="field"><label for="l-e">אימייל</label><input id="l-e" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="l-p">סיסמה</label><input id="l-p" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-block">כניסה</button>
+    <a class="link" href="contact.html" style="justify-self:start">שכחתי סיסמה</a>
+  </form>
+  <form class="panel" id="reg-form" style="background:var(--linen-soft);padding:30px">
+    <h2>הצטרפות למועדון</h2>
+    <ul class="perks-list"><li><span data-icon="gift"></span>הטבה להזמנה הראשונה</li><li><span data-icon="check"></span>עדכון ראשון על קולקציות חדשות</li><li><span data-icon="check"></span>מעקב אחרי ההזמנות במקום אחד</li></ul>
+    <div class="f2"><div class="field"><label for="r-n">שם</label><input id="r-n" required autocomplete="name"></div><div class="field"><label for="r-e">אימייל</label><input id="r-e" type="email" required autocomplete="email"></div></div>
+    <div class="field"><label for="r-p">סיסמה</label><input id="r-p" type="password" required autocomplete="new-password"></div>
+    <button class="btn btn-block">הצטרפות</button>
+  </form>
+</div></div></div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

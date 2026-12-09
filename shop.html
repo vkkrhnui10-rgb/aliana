@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חנות | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="כל הפריטים של Eliana: שמלות, חצאיות וחולצות.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page"><span id=crumb-cur>חנות</span></span></nav>
+<header class="page-head"><h1 id="shop-title">חנות</h1><p id="shop-desc"></p></header>
+<div class="shop-bar">
+<nav class="subnav" id="subnav" aria-label="קטגוריות"></nav>
+<div class="toolbar">
+  <button type="button" class="filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filter-panel"><span data-icon="filter"></span><span class="fb-t">סינון</span><span class="f-n" id="f-n"></span></button>
+  <span id="count" aria-live="polite"></span>
+  <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="מיון"><option value="rank">מיון לפי</option><option value="new">חדש קודם</option><option value="up">מחיר: מהנמוך לגבוה</option><option value="down">מחיר: מהגבוה לנמוך</option></select></label>
+</div>
+</div>
+<div class="filter-panel" id="filter-panel" hidden>
+  <div class="fp-row"><b>מידה</b><div class="filters" id="side-sizes"></div></div>
+  <button type="button" class="link" id="f-clear">ניקוי סינון</button>
+</div>
+<div class="grid" id="shop-grid"></div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סל הקניות | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="סל הקניות שלך ב-Eliana.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page">סל הקניות</span></nav>
+<header class="page-head"><h1>סל הקניות</h1></header>
+<div id="cart-wrap" class="two">
+  <div class="cp-main">
+    <div id="cart-page" class="cart-page"></div>
+    <div class="cp-tools">
+      <div class="inline-field"><label class="sr-only" for="cp-code">קוד קופון</label><input id="cp-code" placeholder="הזינו קוד קופון"><button type="button" data-code>הפעלת הקוד</button></div>
+      <a class="btn btn-ghost" href="shop.html?c=all">להמשך קנייה</a>
+    </div>
+  </div>
+  <aside class="summary" aria-label="סיכום">
+    <h2>סה״כ בסל הקניות</h2>
+    <div class="sum-row"><span>סכום ביניים</span><span id="cp-sub"></span></div>
+    <div class="cp-ship"><span class="cp-lbl">משלוח</span>
+      <label class="opt"><input type="radio" name="cp-ship" checked><span>משלוח עד הבית<small>חינם בקנייה מעל ₪499</small></span></label>
+      <label class="opt"><input type="radio" name="cp-ship"><span>איסוף עצמי מהעסק<small>ללא עלות, בתיאום מראש</small></span></label>
+      <p class="note">אפשרויות המשלוח יעודכנו בשלב התשלום.</p>
+    </div>
+    <div class="sum-row cp-save" id="cp-save" hidden><span>חסכת ברכישה זו</span><span id="cp-save-v"></span></div>
+    <div class="sum-row total"><span>סה״כ</span><span id="cp-total"></span></div>
+    <a class="btn btn-block" href="checkout.html"><span data-icon="lock"></span>מעבר לתשלום</a>
+  </aside>
+</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

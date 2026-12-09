@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בגדים צנועים בקו נקי | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="Eliana: שמלות, חצאיות וחולצות צנועות בקו נקי ומודרני, לכל יום ולכל אירוע.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+<main id="main">
+<section class="hero" aria-label="קולקציית החורף">
+  <div class="hero-slide is-on">
+    <div class="hero-media" data-video="">
+      <picture><source media="(max-width:980px)" srcset="assets/img/dress-lace-brown.webp"><img src="assets/img/hero-evening.webp" alt="שלוש נשים בשמלות חורף: סריג בורדו, שמלה בגוון ורוד עתיק ושמלה משובצת" width="1920" height="1080" fetchpriority="high"></picture>
+    </div>
+    <div class="hero-copy">
+      <span class="hero-kicker">Eliana</span>
+      <h1>קולקציית החורף</h1>
+      <p>קווים נקיים, בדים נעימים ופרט קטן שעושה את ההבדל.</p>
+      <a class="link" href="shop.html?c=new">לקולקציה החדשה</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="cats-h">
+  <div class="sec-head"><h2 id="cats-h">קטגוריות</h2></div>
+  <div class="cats-wrap"><button class="scr-btn scr-prev" type="button" aria-label="הקודם" data-scr="1"><span data-icon="right"></span></button><div class="cats"><a class="cat" href="shop.html?c=dresses"><div class="cat-media"><img src="assets/img/cat-dresses.webp" alt="" loading="lazy"></div><div class="cat-label">שמלות</div></a><a class="cat" href="shop.html?c=shirts"><div class="cat-media"><img src="assets/img/cat-shirts.webp" alt="" loading="lazy"></div><div class="cat-label">חולצות</div></a><a class="cat" href="shop.html?c=dresses&amp;s=evening"><div class="cat-media"><img src="assets/img/cat-evening.webp" alt="" loading="lazy"></div><div class="cat-label">שמלות ערב</div></a><a class="cat" href="shop.html?c=new"><div class="cat-media"><img src="assets/img/cat-new.webp" alt="" loading="lazy"></div><div class="cat-label">חדש באתר</div></a><a class="cat" href="shop.html?c=all"><div class="cat-media"><img src="assets/img/mood-seated.webp" alt="" loading="lazy"></div><div class="cat-label">כל הפריטים</div></a></div><button class="scr-btn scr-next" type="button" aria-label="הבא" data-scr="-1"><span data-icon="left"></span></button></div>
+</section>
+
+<section class="sec-tight wrap">
+  <div class="sec-head"><h2>חדש באתר</h2><a class="link" href="shop.html?c=new">לכל החדשים</a></div>
+  <div class="row-scroll" id="row-new"></div>
+</section>
+
+<section class="split sec-gap" aria-labelledby="split-h" style="margin-top:var(--sec)">
+  <div class="split-media"><img src="assets/img/split-evening.webp" alt="שמלת שיפון בורדו עם חגורת קשירה" loading="lazy"><img class="split-inset" src="assets/img/dress-lace-brown.webp" alt="שמלת תחרה חומה" loading="lazy"></div>
+  <div class="split-copy rv">
+    <img class="orn" src="assets/brand/orn1.svg" alt="" aria-hidden="true" width="40" height="40">
+    <h2 id="split-h">מהבוקר ועד הערב</h2>
+    <p>שמלות בגזרה נקייה ובפרטים עדינים, בשיפון זורם ובתחרה רכה. מתאימות ליום רגיל, ולשבת ולאירועים בערב.</p>
+    <a class="link" href="shop.html?c=dresses&amp;s=evening">לשמלות הערב</a>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head"><h2>שמלות נבחרות</h2><a class="link" href="shop.html?c=dresses">לכל השמלות</a></div>
+  <div class="grid" id="row-dresses"></div>
+</section>
+
+<section class="club sec" aria-labelledby="club-h">
+  <div class="wrap club-inner">
+    <div class="club-card" aria-hidden="true"><div class="cc"><i class="cc-logo"></i></div></div>
+    <div class="club-copy"><h2 id="club-h">בואי להיות חלק מהמשפחה</h2><p>אצלנו לא רק קונים בגדים. מצטרפות למשפחה של Eliana, ומקבלות יחס אישי וקצת פינוק בדרך.</p>
+    <ul class="club-perks"><li><span data-icon="gift"></span>הטבה מיוחדת על ההזמנה הראשונה</li><li><span data-icon="heart"></span>את הקולקציה החדשה רואות ראשונות</li><li><span data-icon="tag"></span>מבצעים שמיועדים רק לחברות המשפחה</li></ul></div>
+    <form data-join><div class="club-form"><label class="sr-only" for="club-mail">אימייל</label><input id="club-mail" type="email" placeholder="כתובת אימייל" required autocomplete="email"><button class="btn">אני רוצה להצטרף</button></div>
+    <p class="club-legal">אפשר להסיר את ההרשמה בכל עת. <a class="link" href="privacy.html">מדיניות פרטיות</a></p></form>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="story-h">
+  <picture><source media="(max-width:980px)" srcset="assets/img/mood-seated.webp"><img src="assets/img/mood-wide.webp" alt="" loading="lazy"></picture>
+  <div class="band-copy">
+    <span class="band-kicker">הסיפור שלנו</span>
+    <h2 id="story-h">בגד צנוע יכול להיות פשוט יפה</h2>
+    <p>קווים נקיים, צבעים רגועים ובדים שנעים ללבוש.</p>
+    <a class="link" href="about.html">לסיפור שלנו</a>
+  </div>
+</section>
+<section class="sec-tight wrap" aria-label="שירות">
+<ul class="service">
+<li><span data-icon="truck"></span><div><b>משלוח עד הבית</b><span>שליח עד הדלת או נקודת איסוף קרובה.</span></div></li>
+<li><span data-icon="pin"></span><div><b>איסוף עצמי</b><span>אפשר להגיע לקחת, בתיאום מראש.</span></div></li>
+<li><span data-icon="swap"></span><div><b>החלפות והחזרות</b><span>בקלות ובלי סיבוכים, לפי המדיניות שלנו.</span></div></li>
+</ul></section>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

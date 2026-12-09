@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תשלום | Eliana</title>
+<meta name="claude:search" content="Eliana online store front end in Hebrew, right to left: a calm, minimal modest-fashion shop with a home page, category pages with filters, product pages with a hang-tag size picker, cart drawer, quick add, checkout and info pages. White and linen with a rosewood accent, similar to a boutique clothing e-commerce site.">
+<meta name="description" content="השלמת ההזמנה ב-Eliana.">
+<meta name="theme-color" content="#8b5249">
+<link rel="icon" href="assets/brand/orn6.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600&family=Assistant:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><a href="cart.html">סל הקניות</a><span aria-hidden="true">/</span><span aria-current="page">תשלום</span></nav>
+<header class="page-head"><h1>תשלום</h1></header>
+<ul class="co-trust"><li><span data-icon="lock"></span>תשלום מאובטח</li><li><span data-icon="truck"></span>משלוח עד הבית</li><li><span data-icon="return"></span>החלפות והחזרות</li></ul>
+<form id="co-form" class="two" novalidate>
+  <div class="form">
+    <fieldset class="fieldset"><legend>פרטי התקשרות</legend>
+      <div class="f2"><div class="field"><label for="fn">שם פרטי</label><input id="fn" required autocomplete="given-name"></div><div class="field"><label for="ln">שם משפחה</label><input id="ln" required autocomplete="family-name"></div></div>
+      <div class="f2"><div class="field"><label for="em">אימייל</label><input id="em" type="email" required autocomplete="email"></div><div class="field"><label for="ph">טלפון</label><input id="ph" type="tel" required autocomplete="tel"></div></div>
+      <label class="check"><input type="checkbox" checked> להצטרף למועדון ולקבל עדכונים והטבות במייל</label>
+    </fieldset>
+    <fieldset class="fieldset"><legend>איך לשלוח?</legend>
+      <label class="opt"><input type="radio" name="ship" value="home" checked><span>משלוח עד הבית<small>שליח עד הדלת</small></span><span class="note">[מחיר]</span></label>
+      <label class="opt"><input type="radio" name="ship" value="point"><span>נקודת איסוף<small>בוחרים נקודה קרובה בשלב הבא</small></span><span class="note">[מחיר]</span></label>
+      <label class="opt"><input type="radio" name="ship" value="pickup"><span>איסוף עצמי מהעסק<small>נתאם איתך מועד בוואטסאפ</small></span><span class="note">ללא עלות</span></label>
+    </fieldset>
+    <fieldset class="fieldset" id="addr"><legend>כתובת למשלוח</legend>
+      <div class="f2"><div class="field"><label for="city">עיר</label><input id="city" required autocomplete="address-level2"></div><div class="field"><label for="st">רחוב</label><input id="st" required autocomplete="address-line1"></div></div>
+      <div class="f2"><div class="field"><label for="no">מספר בית</label><input id="no" required inputmode="numeric"></div><div class="field"><label for="apt">דירה / קומה</label><input id="apt" autocomplete="address-line2"></div></div>
+      <div class="field"><label for="nt">הערות לשליח</label><input id="nt"></div>
+    </fieldset>
+    <fieldset class="fieldset"><legend>תשלום</legend>
+      <div class="pay-box"><span data-icon="lock"></span><span>התשלום מתבצע בעמוד מאובטח של חברת הסליקה. חשבונית נשלחת למייל מיד אחרי ההזמנה.</span></div>
+      <label class="check"><input type="checkbox" required> קראתי ואני מסכימה ל<a class="link" href="terms.html">תקנון</a> ול<a class="link" href="shipping.html">מדיניות ההחזרות</a></label>
+    </fieldset>
+    <button class="btn btn-block"><span data-icon="lock"></span>לתשלום מאובטח</button>
+  </div>
+  <aside class="summary" aria-label="סיכום">
+    <h2>ההזמנה שלך</h2>
+    <div class="mini-lines" id="co-lines"></div>
+    <div class="inline-field"><label class="sr-only" for="co-code">קוד קופון</label><input id="co-code" placeholder="קוד קופון"><button type="button" data-code>החלה</button></div>
+    <div class="inline-field"><label class="sr-only" for="co-gift">כרטיס מתנה</label><input id="co-gift" placeholder="מספר כרטיס מתנה"><button type="button" data-code>מימוש</button></div>
+    <div class="sum-row"><span>סכום ביניים</span><span id="co-sub"></span></div>
+    <div class="sum-row"><span>משלוח</span><span class="note">לפי שיטת המשלוח</span></div>
+    <div class="sum-row total"><span>סה״כ לתשלום</span><span id="co-total"></span></div>
+  </aside>
+</form>
+</div>
+</main>
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>
