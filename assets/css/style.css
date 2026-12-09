@@ -1717,3 +1717,6 @@ body[data-page="home"] .hero-kicker,body[data-page="home"] .hero-copy h1,body[da
 
 /* hero: no zoom on load, it looked like a jump */
 .hero-slide.is-on .hero-media img{animation:none !important;transform:none !important}
+
+/* wishlist heart: no white circle behind it */
+body[data-page="shop"] .wish,.wish{background:transparent !important;box-shadow:none !important;border-radius:0}
