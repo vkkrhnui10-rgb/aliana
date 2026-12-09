@@ -1714,3 +1714,6 @@ body[data-page="home"] .hero-kicker,body[data-page="home"] .hero-copy h1,body[da
 @media (min-width:981px){
   body[data-page="home"] .hero-slide::before{background:linear-gradient(to top,rgba(28,16,13,.62) 0,rgba(28,16,13,.42) 20%,rgba(28,16,13,.12) 40%,rgba(28,16,13,0) 55%)}
 }
+
+/* hero: no zoom on load, it looked like a jump */
+.hero-slide.is-on .hero-media img{animation:none !important;transform:none !important}
