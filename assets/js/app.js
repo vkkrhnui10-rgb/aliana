@@ -802,3 +802,9 @@
     });
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-n"] });
 })();
+(function () {
+  var c = document.querySelector(".club-card"); if (!c) return;
+  if (!("IntersectionObserver" in window)) { c.classList.add("drop"); return; }
+  var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { c.classList.add("drop"); o.disconnect(); } }, { threshold: .5 });
+  o.observe(c);
+})();
