@@ -1705,3 +1705,12 @@ body[data-page="home"] main>section:not(.hero){content-visibility:auto;contain-i
   .cat:hover .cat-label{letter-spacing:.06em}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide.is-on .hero-media img{animation:none}}
+
+/* hero caption: no halo on the letters, soft scrim behind the text area instead */
+body[data-page="home"] .hero-kicker,body[data-page="home"] .hero-copy h1,body[data-page="home"] .hero-copy p,body[data-page="home"] .hero-copy .link{text-shadow:none !important}
+@media (max-width:980px){
+  body[data-page="home"] .hero-slide::before{background:linear-gradient(to top,rgba(28,16,13,.78) 0,rgba(28,16,13,.62) 22%,rgba(28,16,13,.28) 42%,rgba(28,16,13,0) 62%)}
+}
+@media (min-width:981px){
+  body[data-page="home"] .hero-slide::before{background:linear-gradient(to top,rgba(28,16,13,.62) 0,rgba(28,16,13,.42) 20%,rgba(28,16,13,.12) 40%,rgba(28,16,13,0) 55%)}
+}
