@@ -274,7 +274,7 @@
     var v = [];
     Object.keys(D.categories).forEach(function (k) {
       var c = D.categories[k]; v.push({ t: c.name, u: "shop.html?c=" + k, w: 3 });
-      if (c.subs) Object.keys(c.subs).forEach(function (s) { v.push({ t: c.name + " " + c.subs[s], u: "shop.html?c=" + k + "&s=" + s, w: 2 }); });
+      if (c.subs) Object.keys(c.subs).forEach(function (s) { v.push({ t: subTitle(c, s), u: "shop.html?c=" + k + "&s=" + s, w: 2 }); });
     });
     D.products.forEach(function (p) { v.push({ t: p.name, u: "product.html?id=" + p.id, w: 1 }); });
     var seen = {}; D.products.forEach(function (p) { if (!seen[p.color.name]) { seen[p.color.name] = 1; v.push({ t: p.color.name, u: "shop.html?q=" + encodeURIComponent(p.color.name), w: 0 }); } });
@@ -434,12 +434,13 @@
       vid.load();
     }
   }
+  function subTitle(c, s) { var n = c.subs[s]; return n === c.name || n.indexOf(c.name) === 0 ? n : c.name + " " + n; }
   function shop() {
     var c = params.get("c") || "all", s = params.get("s"), cat = D.categories[c] || D.categories.all, sizeF = null, sort = "rank";
     if (!D.categories[c]) c = "all";
-    document.title = cat.name + (s && cat.subs ? " " + cat.subs[s] : "") + " | Eliana";
+    document.title = (s && cat.subs && cat.subs[s] ? subTitle(cat, s) : cat.name) + " | Eliana";
     var qs = (params.get("q") || "").trim();
-    $("#shop-title").textContent = qs ? "תוצאות עבור “" + qs + "”" : s && cat.subs && cat.subs[s] ? cat.name + " " + cat.subs[s] : cat.name;
+    $("#shop-title").textContent = qs ? "תוצאות עבור “" + qs + "”" : s && cat.subs && cat.subs[s] ? subTitle(cat, s) : cat.name;
     $("#shop-desc").textContent = qs ? "" : cat.desc;
     if (qs) document.title = "חיפוש: " + qs + " | Eliana";
     $("#crumb-cur").textContent = qs ? "חיפוש" : cat.name;

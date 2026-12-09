@@ -1681,3 +1681,6 @@ body[data-page="home"] .split-media>.split-inset{top:auto;height:auto;inset-inli
 
 /* mega menu photo caption: black, no shadow */
 .mega-photo span{color:var(--ink);text-shadow:none}
+
+/* sort select: room for the arrow (RTL: arrow sits on the left) */
+body[data-page="shop"] .toolbar .sort select{padding-inline:0;padding-left:34px;padding-right:4px;background-position:left 8px center}
