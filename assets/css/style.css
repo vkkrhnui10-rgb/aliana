@@ -2005,3 +2005,8 @@ html.anim .gift-card:hover::after{animation:giftShine 1.5s cubic-bezier(.45,.05,
   .cats-sec .cats{grid-auto-columns:minmax(0,236px);justify-content:center;gap:28px;overflow:visible}
   .cats-sec .scr-btn{display:none}
 }
+
+/* story band: shorter section */
+.band{height:clamp(340px,31vw,450px)}
+.band img{object-position:50% 34%}
+@media (max-width:980px){.band{aspect-ratio:1/1;height:auto}}
