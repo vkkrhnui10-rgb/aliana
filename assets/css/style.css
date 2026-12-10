@@ -2050,3 +2050,20 @@ body:has(#m-pop.on) .wa-fab{opacity:0;pointer-events:none}
   #m-pop .btn-block{height:48px}
 }
 @media (prefers-reduced-motion:reduce){#m-pop.on .modal-box{animation:none}}
+/* popup v4 polish */
+#m-pop .field input{height:30px;border-bottom-color:#7d7068}
+#m-pop .field{gap:0}
+#m-pop .fieldset{gap:10px;margin-top:10px}
+#m-pop .field label{font-size:11.5px;line-height:1.2}
+#m-pop .modal-box>.x{width:32px;height:32px;background:transparent;border:0;outline:0}
+#m-pop .modal-box>.x:focus{outline:0}
+#m-pop .modal-box>.x:focus-visible{outline:0}
+html.kb #m-pop .modal-box>.x:focus-visible{outline:1px solid var(--ink);outline-offset:-5px}
+#m-pop .pop-skip{border:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#b9aea4}
+body:has(#m-pop.on) .scrim{background:rgba(47,36,34,.26)}
+#m-pop{background:rgba(47,36,34,.26)}
+@media (max-width:640px){
+  #m-pop .pop-img{height:132px;max-height:132px}
+  #m-pop .pop-img img{object-position:50% 12%}
+  #m-pop .modal-box>.x{background:rgba(255,255,255,.55)}
+}
