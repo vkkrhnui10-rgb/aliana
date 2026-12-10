@@ -10,7 +10,7 @@ window.ELIANA = {
     id: "newsletter-1",
     delaySeconds: 12,
     image: "assets/img/mood-seated.webp",
-    title: "הצטרפי לעדכונים שלנו",
+    title: "תהיי הראשונה לדעת",
     text: "קולקציות חדשות, מבצעים ופריטים שחוזרים למלאי, ישר למייל.",
     code: "",
     codeNote: "10% הנחה בקופה. לחיצה להעתקה",
