@@ -1999,3 +1999,9 @@ html.anim .gift-card:hover::after{animation:giftShine 1.5s cubic-bezier(.45,.05,
   .duo{max-width:760px;margin-inline:auto;margin-top:40px;gap:12px}
   .duo figure{aspect-ratio:4/5}
 }
+
+/* categories on desktop: five items, centered, no arrows needed */
+@media (min-width:981px){
+  .cats-sec .cats{grid-auto-columns:minmax(0,236px);justify-content:center;gap:28px;overflow:visible}
+  .cats-sec .scr-btn{display:none}
+}
