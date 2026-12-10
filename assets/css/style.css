@@ -1876,3 +1876,8 @@ body[data-page="product"] .pdp .pcol{order:2}
   .card-name{font-size:13px;font-weight:400}
   .card-price{font-size:13px}
 }
+
+/* duo: breathing room above, keep heads in frame */
+.duo{margin-top:28px}
+.duo img{object-position:50% 0}
+@media (max-width:640px){.duo{margin-top:20px}.duo figure{aspect-ratio:4/5}}
