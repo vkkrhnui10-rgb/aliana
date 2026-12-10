@@ -803,6 +803,7 @@
   if (location.hash === "#sizes" && page === "guides") {} // anchors handled by the browser
     // promo popup: once per popup id, after a pause, never on checkout/cart/account and never over another dialog
     var PO = D.popup;
+    if (/[?&]popup=1/.test(location.search)) { try { ["eliana-pop","eliana-pop-t","eliana-subs"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
     if (PO && PO.enabled && ["checkout", "cart", "account"].indexOf(page) < 0 && store.get("eliana-pop", 0) !== PO.id && !(store.get("eliana-subs") || []).length && !(Date.now() - (+store.get("eliana-pop-t", 0) || 0) < 7 * 864e5)) {
       var shown = false, fire = function () { if (shown || anyOpen()) return; shown = true; store.set("eliana-pop", PO.id); store.set("eliana-pop-t", Date.now()); openModal("pop"); };
       setTimeout(function () { if (!shown) fire(); }, (PO.delaySeconds || 15) * 1000);

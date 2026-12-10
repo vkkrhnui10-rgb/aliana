@@ -7,7 +7,7 @@ window.ELIANA = {
   // promo popup (edit freely). Change "id" to show it again to everyone who closed the previous one.
   popup: {
     enabled: true,
-    id: "newsletter-1",
+    id: "newsletter-2",
     delaySeconds: 15,
     image: "assets/img/mood-seated.webp",
     title: "תהיי הראשונה לדעת",
