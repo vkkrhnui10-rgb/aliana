@@ -1993,3 +1993,9 @@ html.anim .gift-card::after{animation:giftShine 1.9s cubic-bezier(.45,.05,.55,.9
 html.anim .gift-card:hover::after{animation:giftShine 1.5s cubic-bezier(.45,.05,.55,.95) 0s 1 both}
 @keyframes giftShine{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(270%) skewX(-18deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){html.anim .gift-card::after,html.anim .gift-card:hover::after{animation:none}}
+
+/* duo: compact on desktop so it doesn't dominate the screen */
+@media (min-width:981px){
+  .duo{max-width:760px;margin-inline:auto;margin-top:40px;gap:12px}
+  .duo figure{aspect-ratio:4/5}
+}
