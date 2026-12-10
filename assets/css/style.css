@@ -2158,3 +2158,8 @@ body[data-page="about"] .sec-head h2{text-align:center;width:100%}
   body[data-page="about"] .wa-fab{width:42px;height:42px;left:10px;bottom:10px}
 }
 @media (max-width:760px){.abt-pic{aspect-ratio:1/1}.abt-pic img{object-position:50% 22%}}
+/* Hebrew + Latin mixing: Latin brand name isolated, no tracking inside Hebrew lines */
+.abt-copy{min-width:0}.abt-copy>*{min-width:0;overflow-wrap:anywhere}
+.abt-copy h1{letter-spacing:0;word-spacing:.12em}
+.abt-copy h1 bdi{letter-spacing:.05em}
+.abt-copy p{letter-spacing:0;text-align:start}
