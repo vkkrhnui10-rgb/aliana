@@ -781,7 +781,21 @@
     renderWishCount();
     ({ home: home, shop: shop, product: product, cart: renderCartPage, checkout: checkout, wishlist: wishlist, account: account }[page] || function () {})();
     genericForms(); reveal();
-    if (location.hash === "#sizes" && page === "guides") {} // anchors handled by the browser
+  
+  if (page === "post") {
+    var rt = $("[data-rt]"), ab = $$(".art-body"), words = 0;
+    ab.forEach(function (x) { words += (x.textContent || "").trim().split(/\s+/).length; });
+    if (rt) rt.textContent = Math.max(2, Math.round(words / 170)) + " דקות קריאה";
+    var rb = document.createElement("div"); rb.className = "read-bar"; document.body.appendChild(rb);
+    var art = $(".art");
+    var upd = function () {
+      if (!art) return;
+      var r = art.getBoundingClientRect(), tot = r.height - window.innerHeight;
+      rb.style.transform = "scaleX(" + Math.max(0, Math.min(1, tot > 0 ? -r.top / tot : 0)) + ")";
+    };
+    window.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+  if (location.hash === "#sizes" && page === "guides") {} // anchors handled by the browser
     // promo popup: once per popup id, after a pause, never on checkout/cart/account and never over another dialog
     var PO = D.popup;
     if (PO && PO.enabled && ["checkout", "cart", "account"].indexOf(page) < 0 && store.get("eliana-pop", 0) !== PO.id) {
