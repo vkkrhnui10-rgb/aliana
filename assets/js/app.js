@@ -785,6 +785,19 @@
     renderCartCount(); renderCartDrawer();
     renderWishCount();
     ({ home: home, shop: shop, product: product, cart: renderCartPage, checkout: checkout, wishlist: wishlist, account: account }[page] || function () {})();
+    // opening a collection from the menu lands on the title, sub-categories and products, not the empty top of the page
+    if (page === "shop") {
+      try {
+        var nv = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if ((!nv || nv.type === "navigate") && !location.hash && window.scrollY < 4) {
+          var ph = $(".page-head"), hd = $(".hdr");
+          if (ph && hd) {
+            window.scrollTo(0, Math.max(0, ph.getBoundingClientRect().top + window.scrollY - 70));
+            window.scrollBy(0, ph.getBoundingClientRect().top - hd.getBoundingClientRect().bottom - 10);
+          }
+        }
+      } catch (e) {}
+    }
     genericForms(); reveal();
   
   if (page === "post") {
