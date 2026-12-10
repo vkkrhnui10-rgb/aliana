@@ -1881,3 +1881,12 @@ body[data-page="product"] .pdp .pcol{order:2}
 .duo{margin-top:28px}
 .duo img{object-position:50% 0}
 @media (max-width:640px){.duo{margin-top:20px}.duo figure{aspect-ratio:4/5}}
+
+/* PDP add-to-cart: solid black, full width, like the reference */
+.btn[data-add],.sticky-buy .btn,.sticky-buy [data-sb]{background:#000;color:#fff;border:1px solid #000;border-radius:0;font-weight:400;letter-spacing:.02em}
+.btn[data-add]:disabled,.btn[data-add][aria-disabled="true"],.btn[data-add].is-need,.sticky-buy .btn:disabled{background:#000;color:#fff;opacity:.62}
+.btn[data-add]:hover,.sticky-buy .btn:hover{background:#222;color:#fff}
+.pdp .btn[data-add]{width:100%;min-height:54px}
+body[data-page="product"] .btn[data-add]:not(.btn-ghost),body[data-page="product"] .sticky-buy .btn:not(.btn-ghost){background:#000;color:#fff;border:1px solid #000}
+body[data-page="product"] .btn[data-add]:not(.btn-ghost):hover,body[data-page="product"] .sticky-buy .btn:not(.btn-ghost):hover{background:#222;color:#fff}
+body[data-page="product"] .btn[data-add][disabled]{background:#000;color:#fff;border-color:#000;opacity:.5}
