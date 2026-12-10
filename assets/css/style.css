@@ -1761,3 +1761,64 @@ html.anim .club-card.drop::before{animation:ccFrame 1.2s .18s cubic-bezier(.22,1
 body[data-page="product"] .wa-fab{bottom:88px}
 @media (max-width:640px){.wa-fab{width:52px;height:52px;left:12px;bottom:14px}.wa-fab svg{width:28px;height:28px}}
 @media print{.wa-fab{display:none}}
+
+/* ---------- round: client requests (Dec 10) ---------- */
+/* top line: black text on a light strip */
+.topbar{background:#fff;color:#000;border-bottom:1px solid var(--line)}
+.topbar button{color:#000}
+/* mood pair directly under the hero, then smaller categories */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;padding-inline:0;max-width:none}
+.duo figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--linen)}
+.duo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media (max-width:640px){.duo{gap:4px;margin-top:4px}.duo figure{aspect-ratio:3/4}}
+.cats-sec{margin-top:clamp(40px,6vw,84px)}
+.cats-sec .cats{grid-auto-columns:calc((100% - 5 * var(--gap)) / 6.4)}
+.cats-sec .cat-label{font-size:var(--fs-base);padding-top:10px}
+@media (max-width:980px){.cats-sec .cats{grid-auto-columns:calc((100% - 2 * var(--gap)) / 3.6)}}
+/* scrolling: everything rises into place */
+html.anim .rv{transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.in{transform:none}
+/* images: slow unveil from the bottom + settle */
+html.anim .rv.rv-pic{opacity:1;transform:none;clip-path:inset(14% 0 0 0);transition:clip-path 1.3s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.rv-pic.in{clip-path:inset(0 0 0 0)}
+html.anim .rv-pic img{transform:scale(1.14);transition:transform 1.9s cubic-bezier(.22,1,.36,1)}
+html.anim .rv-pic.in img{transform:scale(1)}
+html.anim .cat:hover .rv-pic.in img{transform:scale(1.04)}
+/* hero: slow settle */
+@keyframes heroSettle{from{transform:scale(1.09)}to{transform:scale(1)}}
+html.anim .hero-slide.is-on .hero-media img{animation:heroSettle 9s cubic-bezier(.22,1,.36,1) both}
+/* product page: thumbnail picker instead of arrows, about-the-item under the photo */
+.g-nav{display:none!important}
+body[data-page="product"] .pcol{min-width:0}
+.grow{display:flex;gap:10px;align-items:flex-start}
+.grow .gwrap{flex:1;min-width:0}
+.thumbs{display:flex;flex-direction:column;gap:8px;width:78px;flex:none;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs[hidden]{display:none}
+.th{display:block;padding:0;border:1px solid transparent;background:var(--linen);aspect-ratio:2/3;opacity:.62;transition:opacity .25s,border-color .25s;cursor:pointer}
+.th img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.th:hover{opacity:.9}
+.th.on{opacity:1;border-color:var(--ink)}
+@media (max-width:980px){.thumbs{display:none}.grow{display:block}}
+.ymal{font-size:15px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;font-family:"Noto Sans Hebrew",sans-serif}
+@media (prefers-reduced-motion:reduce){
+  html.anim .rv.rv-pic{clip-path:none}
+  html.anim .rv-pic img{transform:none}
+  html.anim .hero-slide.is-on .hero-media img{animation:none}
+}
+
+/* details rows: plain titles, "+" at the start edge, thin lines (as in the reference) */
+.acc-plus .acc{border:0;border-top:1px solid var(--line)}
+.acc-plus .acc:last-child{border-bottom:1px solid var(--line)}
+.acc-plus .acc-i,.acc-plus .acc-c{display:none}
+.acc-plus summary{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;font-size:var(--fs-sm);font-weight:300;letter-spacing:.04em;cursor:pointer;list-style:none}
+.acc-plus summary::-webkit-details-marker{display:none}
+.acc-plus summary::after{content:"+";order:2;font-size:20px;line-height:1;font-weight:200}
+.acc-plus details[open] summary::after{content:"\2212"}
+.acc-plus .acc-body{padding:0 2px 18px;color:var(--muted)}
+/* footer: cream (client request) */
+.ftr{background:#f5efe6}
+.ftr-bottom{border-top-color:#e2d9cc}
+@media (max-width:640px){.ftr .col{border-top-color:#e2d9cc}}
+.acc-plus summary,.acc-plus .acc-t{text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+.sec-head .ymal,h2.ymal{font-size:16px!important;font-weight:300!important;letter-spacing:.2em}

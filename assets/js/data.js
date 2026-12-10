@@ -6,16 +6,16 @@ window.ELIANA = {
   social: { instagram: "", facebook: "" },
   // promo popup (edit freely). Change "id" to show it again to everyone who closed the previous one.
   popup: {
-    enabled: false,
-    id: "winter-1",
-    delaySeconds: 8,
+    enabled: true,
+    id: "newsletter-1",
+    delaySeconds: 12,
     image: "assets/img/mood-seated.webp",
-    title: "קולקציית החורף כבר כאן",
-    text: "שמלות קטיפה ופרטי תחרה, במחירי השקה לזמן מוגבל.",
-    code: "WINTER10",
+    title: "הצטרפי לעדכונים שלנו",
+    text: "קולקציות חדשות, מבצעים ופריטים שחוזרים למלאי, ישר למייל.",
+    code: "",
     codeNote: "10% הנחה בקופה. לחיצה להעתקה",
-    cta: { label: "לקולקציה החדשה", href: "shop.html?c=new" },
-    form: false,          // true: shows an email field to join the club instead of the button
+    cta: { label: "הצטרפות", href: "shop.html?c=new" },
+    form: true,          // true: shows an email field to join the club instead of the button
     dismiss: "לא עכשיו"
   },
   sizes: ["XS", "S", "M", "L", "XL"],

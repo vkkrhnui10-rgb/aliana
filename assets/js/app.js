@@ -207,7 +207,7 @@
     var P = D.popup; if (!P || !P.enabled) return "";
     var body = "<h2>" + esc(P.title) + "</h2>" + (P.text ? "<p>" + esc(P.text) + "</p>" : "") +
       (P.code ? '<button type="button" class="pop-code" data-copy="' + esc(P.code) + '"><b dir="ltr">' + esc(P.code) + "</b><span>" + esc(P.codeNote || "לחיצה להעתקה") + "</span></button>" : "");
-    if (P.form) body += '<form class="fieldset" data-join><div class="field"><label for="pop-mail">אימייל</label><input id="pop-mail" type="email" required autocomplete="email"></div><button class="btn btn-block">' + esc((P.cta && P.cta.label) || "הצטרפות למועדון") + '</button><p class="club-legal">ההרשמה כוללת הסכמה לקבל עדכונים במייל. אפשר להסיר בכל עת. <a class="link" href="privacy.html">מדיניות פרטיות</a></p></form>';
+    if (P.form) body += '<form class="fieldset" data-join><div class="field"><label for="pop-name">שם</label><input id="pop-name" name="name" type="text" required autocomplete="given-name"></div><div class="field"><label for="pop-mail">אימייל</label><input id="pop-mail" type="email" required autocomplete="email"></div><button class="btn btn-block">' + esc((P.cta && P.cta.label) || "הצטרפות למועדון") + '</button><p class="club-legal">ההרשמה כוללת הסכמה לקבל עדכונים במייל. אפשר להסיר בכל עת. <a class="link" href="privacy.html">מדיניות פרטיות</a></p></form>';
     else if (P.cta) body += '<a class="btn btn-block" href="' + esc(P.cta.href) + '">' + esc(P.cta.label) + "</a>";
     return '<div class="modal" id="m-pop" role="dialog" aria-modal="true" aria-label="' + esc(P.title) + '"><div class="modal-box pop"><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button>" +
       '<div class="pop-grid"><div class="pop-img"><img src="' + esc(P.image) + '" alt="" loading="lazy"></div><div class="pop-body">' + body + '<button type="button" class="pop-skip" data-close>' + esc(P.dismiss || "לא עכשיו") + "</button></div></div></div></div>";
@@ -245,7 +245,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
     $("#q").addEventListener("input", runSearch);
     document.addEventListener("submit", function (e) {
-      if (e.target.matches("[data-join]")) { e.preventDefault(); store.set("eliana-pop", (D.popup && D.popup.id) || 1); closeAll(); e.target.reset(); toast("נרשמת למועדון. תודה!"); }
+      if (e.target.matches("[data-join]")) { e.preventDefault(); try { var sb = store.get("eliana-subs") || []; var nm = e.target.querySelector("[name=name]"), ml = e.target.querySelector("input[type=email]"); sb.push({ name: nm ? nm.value.trim() : "", email: ml ? ml.value.trim() : "", at: Date.now() }); store.set("eliana-subs", sb); } catch (x) {} store.set("eliana-pop", (D.popup && D.popup.id) || 1); closeAll(); e.target.reset(); toast("נרשמת למועדון. תודה!"); }
     });
   }
   function trapOpen(el) { lastFocus = document.activeElement; $(".scrim").classList.add("on"); el.classList.add("on"); document.documentElement.style.overflow = "hidden";
@@ -338,7 +338,7 @@
     function upd() {
       if (!all) { btn.disabled = true; btn.textContent = "אזל מהמלאי"; st.textContent = "הפריט אזל. אפשר לכתוב לנו בוואטסאפ ונעדכן כשיחזור."; st.className = "stock ok"; return; }
       btn.disabled = false;
-      btn.innerHTML = chosen ? "הוספה לסל · " + money(p.price) : "יש לבחור מידה";
+      btn.innerHTML = chosen ? "הוספה לסל" : "יש לבחור מידה";
       var n = chosen ? p.stock[chosen] : 0;
       st.className = "stock" + (chosen && n > 2 ? " ok" : "");
       st.textContent = !chosen ? "" : n === 1 ? "נשארה יחידה אחרונה במידה הזו" : n <= 2 ? "נשארו רק " + n + " יחידות במידה הזו" : "במלאי. יוצא למשלוח תוך כמה ימי עסקים";
@@ -596,10 +596,15 @@
     $("#gallery").innerHTML = p.images.map(function (src, i) { return '<figure><img src="' + src + '" alt="' + esc(p.name) + (i ? " – מבט נוסף" : "") + '"' + (i ? ' loading="lazy"' : "") + "></figure>"; }).join("");
     $("#dots").innerHTML = p.images.length > 1 ? p.images.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") : "";
     var g = $("#gallery");
+    var th = $("#thumbs");
+    function drawThumbs(list, name) { th.innerHTML = list.length > 1 ? list.map(function (src, i) { return '<button type="button" role="tab" class="th' + (i ? "" : " on") + '" data-i="' + i + '" aria-label="תמונה ' + (i + 1) + '" aria-selected="' + (i ? "false" : "true") + '"><img src="' + src.replace(/\.webp$/, "-s.webp") + '" onerror="this.onerror=null;this.src=\'' + src + '\'" alt="" loading="lazy"></button>'; }).join("") : ""; th.hidden = list.length < 2; }
+    function syncThumbs(i) { $$(".th", th).forEach(function (t, j) { t.classList.toggle("on", i === j); t.setAttribute("aria-selected", i === j ? "true" : "false"); }); var cur = $(".th.on", th); if (cur && th.scrollHeight > th.clientHeight) th.scrollTo({ top: cur.offsetTop - 8, behavior: "smooth" }); }
+    drawThumbs(p.images, p.name);
     var gi = 0, n = p.images.length, gc = $("#g-count");
     gc.textContent = n > 1 ? "1 / " + n : ""; if (n < 2) gc.style.display = "none";
-    g.addEventListener("scroll", function () { gi = Math.round(Math.abs(g.scrollLeft) / g.clientWidth); $$("#dots i").forEach(function (d, j) { d.classList.toggle("on", gi === j); }); if (n > 1) gc.textContent = (gi + 1) + " / " + n; }, { passive: true });
+    g.addEventListener("scroll", function () { gi = Math.round(Math.abs(g.scrollLeft) / g.clientWidth); syncThumbs(gi); $$("#dots i").forEach(function (d, j) { d.classList.toggle("on", gi === j); }); if (n > 1) gc.textContent = (gi + 1) + " / " + n; }, { passive: true });
     function go(d) { gi = Math.max(0, Math.min(n - 1, gi + d)); g.scrollTo({ left: -gi * g.clientWidth * (getComputedStyle(g).direction === "rtl" ? 1 : -1), behavior: "smooth" }); }
+    th.addEventListener("click", function (e) { var t = e.target.closest(".th"); if (!t) return; go(+t.dataset.i - gi); });
     $$(".g-nav").forEach(function (bt) { if (n < 2) bt.style.display = "none"; bt.addEventListener("click", function () { go(bt.dataset.d === "n" ? 1 : -1); }); });
     function openZoom(src) { var z = $("#zoom"); z.innerHTML = '<button type="button" class="zoom-x" aria-label="סגירה">' + ic("close") + '</button><img src="' + src + '" alt="">'; z.classList.add("on"); }
     g.addEventListener("click", function (e) { var im = e.target.closest("img"); if (!im) return; openZoom(im.src); });
@@ -613,11 +618,10 @@
       '<a class="help-wa" href="https://wa.me/972543435377?text=' + encodeURIComponent('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">' + ic("wa") + 'לא בטוחה במידה? כתבי לנו בוואטסאפ</a>' +
       (function () {
         function row(icon, title, body, open) { return '<details class="acc"' + (open ? " open" : "") + '><summary><span class="acc-t">' + ic(icon, "acc-i") + title + "</span>" + ic("chev", "acc-c") + '</summary><div class="acc-body">' + body + "</div></details>"; }
-        return '<div class="acc-list">' +
-          row("tag", "על הפריט", "<p>" + esc(p.desc) + "</p>", true) +
-          row("ruler", "מידות והתאמה", '<p>הדוגמנית בצילום לובשת מידה S.</p><p><a href="#" data-sizeguide>למדריך המידות המלא</a></p>') +
-          row("leaf", "שמירה על הבגד", '<p>הוראות הכביסה מופיעות על התווית. כמה הרגלים קטנים ישמרו על הבגד יפה לאורך זמן, ותמצאי אותם ב<a href="guides.html#care">מדריך השמירה על הבגד</a>.</p>') +
-          row("truck", "משלוחים והחזרות", '<p>שליח עד הבית, נקודת איסוף קרובה או איסוף עצמי מהעסק.</p><p>החלפות והחזרות לפי המדיניות שלנו. כל הפרטים בעמוד <a href="shipping.html">משלוחים והחזרות</a>.</p>') +
+        return '<div class="acc-list acc-plus">' +
+          row("tag", "תיאור", "<p>" + esc(p.desc) + "</p><p>הדוגמנית בצילום לובשת מידה S.</p>", false) +
+          row("leaf", "הרכב הבד והוראות טיפול", '<p>הוראות הכביסה מופיעות על התווית. כמה הרגלים קטנים ישמרו על הבגד יפה לאורך זמן, ותמצאי אותם ב<a href="guides.html#care">מדריך השמירה על הבגד</a>.</p>', false) +
+          row("truck", "משלוחים והחזרות", '<p>שליח עד הבית, נקודת איסוף קרובה או איסוף עצמי מהעסק.</p><p>החלפות והחזרות לפי המדיניות שלנו. כל הפרטים בעמוד <a href="shipping.html">משלוחים והחזרות</a>.</p>', false) +
           "</div>";
       })();
     bindBuy(b, p);
@@ -627,7 +631,7 @@
       $$(".sw", b).forEach(function (x) { x.classList.toggle("on", x === sw); });
       $(".cname", b).textContent = " · " + c.name;
       g.innerHTML = c.images.map(function (src, i) { return '<figure><img src="' + src + '" alt="' + esc(p.name + " – " + c.name) + (i ? " – מבט נוסף" : "") + '"></figure>'; }).join("");
-      g.scrollLeft = 0; gi = 0; if (n > 1) gc.textContent = "1 / " + n; $$("#dots i").forEach(function (d, j) { d.classList.toggle("on", !j); });
+      drawThumbs(c.images, p.name); g.scrollLeft = 0; gi = 0; if (n > 1) gc.textContent = "1 / " + n; $$("#dots i").forEach(function (d, j) { d.classList.toggle("on", !j); });
     });
     // sticky add-to-cart bar (phones)
     var sb = document.createElement("div"); sb.className = "sticky-buy"; sb.id = "sticky-buy";
@@ -764,7 +768,7 @@
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  function reveal() { $$(".rv:not(.in)").forEach(function (el, i) { if (io) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); } else el.classList.add("in"); }); }
+  function reveal() { $$("main .sec-head, main .split-copy, main .club > *, main .page-head, main .row-scroll, main .cats-wrap, main .grid > .shop-empty, .ftr-top").forEach(function (el) { if (!el.classList.contains("rv")) el.classList.add("rv"); }); $$(".rv:not(.in)").forEach(function (el, i) { if (io) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); } else el.classList.add("in"); }); }
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
