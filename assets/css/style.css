@@ -2163,3 +2163,9 @@ body[data-page="about"] .sec-head h2{text-align:center;width:100%}
 .abt-copy h1{letter-spacing:0;word-spacing:.12em}
 .abt-copy h1 bdi{letter-spacing:.05em}
 .abt-copy p{letter-spacing:0;text-align:start}
+/* about: wide, low hero image */
+.abt-pic{aspect-ratio:3/2;max-height:none}
+.abt-pic img{object-position:50% 24%}
+@media (min-width:761px){.abt{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px)}.abt-pic{aspect-ratio:4/3}}
+@media (max-width:760px){.abt-pic{aspect-ratio:3/2}.abt-pic img{object-position:50% 22%}}
+@media (min-width:761px){.abt-pic{aspect-ratio:16/10;max-height:440px}.abt-pic img{object-position:50% 30%}}
