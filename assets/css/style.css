@@ -1868,3 +1868,11 @@ body[data-page="product"] .pdp .pcol{order:2}
   #m-pop .field input{height:40px}
   #m-pop .btn-block{height:44px}
 }
+
+/* Zara-like airy product grid on desktop */
+@media (min-width:981px){
+  body[data-page="shop"] .shop .grid,body[data-page="shop"] .grid{gap:76px 38px}
+  .card-info{padding-top:10px}
+  .card-name{font-size:13px;font-weight:400}
+  .card-price{font-size:13px}
+}
