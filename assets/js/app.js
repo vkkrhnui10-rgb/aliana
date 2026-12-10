@@ -338,7 +338,7 @@
     function upd() {
       if (!all) { btn.disabled = true; btn.textContent = "אזל מהמלאי"; st.textContent = "הפריט אזל. אפשר לכתוב לנו בוואטסאפ ונעדכן כשיחזור."; st.className = "stock ok"; return; }
       btn.disabled = false;
-      btn.innerHTML = chosen ? "הוספה לסל" : "יש לבחור מידה";
+      btn.innerHTML = chosen ? "הוספה לסל" : "בחרי מידה";
       var n = chosen ? p.stock[chosen] : 0;
       st.className = "stock" + (chosen && n > 2 ? " ok" : "");
       st.textContent = !chosen ? "" : n === 1 ? "נשארה יחידה אחרונה במידה הזו" : n <= 2 ? "נשארו רק " + n + " יחידות במידה הזו" : "במלאי. יוצא למשלוח תוך כמה ימי עסקים";
@@ -617,7 +617,7 @@
     b.innerHTML = '<div class="pdp-top"><h1>' + esc(p.name) + '</h1><p class="model">דגם: ' + esc((p.sku || ("EL-" + String(p.id).toUpperCase()))) + '</p><p class="price">' + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : "") + "<span>" + money(p.price) + "</span></p>" +
       '<button class="pdp-wish' + (wishGet().indexOf(String(p.id)) > -1 ? " on" : "") + '" type="button" data-wish="' + p.id + '" aria-label="שמירה למועדפים">' + ic("heart") + "</button></div>" +
       '<div class="color-row"><b>צבע<span class="muted cname"> · ' + esc(p.color.name) + '</span></b><span class="swatches">' + (p.colors || [p.color]).map(function (c, i) { return '<button type="button" class="sw' + (i ? "" : " on") + '" data-ci="' + i + '" style="background:' + c.hex + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '"></button>'; }).join("") + '</span></div>' +
-      tagHTML(p) + '<p class="stock" aria-live="polite"></p><button class="btn btn-block" data-add></button>' +
+      tagHTML(p) + '<p class="stock" aria-live="polite"></p><button class="btn btn-block" data-add></button><p class="ship-note">משלוח חינם בקנייה מעל ₪499</p>' +
       '<a class="help-wa" href="https://wa.me/972543435377?text=' + encodeURIComponent('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">' + ic("wa") + 'לא בטוחה במידה? כתבי לנו בוואטסאפ</a>' +
       (function () {
         function row(icon, title, body, open) { return '<details class="acc"' + (open ? " open" : "") + '><summary><span class="acc-t">' + ic(icon, "acc-i") + title + "</span>" + ic("chev", "acc-c") + '</summary><div class="acc-body">' + body + "</div></details>"; }

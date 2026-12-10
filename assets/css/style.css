@@ -1890,3 +1890,4 @@ body[data-page="product"] .pdp .pcol{order:2}
 body[data-page="product"] .btn[data-add]:not(.btn-ghost),body[data-page="product"] .sticky-buy .btn:not(.btn-ghost){background:#000;color:#fff;border:1px solid #000}
 body[data-page="product"] .btn[data-add]:not(.btn-ghost):hover,body[data-page="product"] .sticky-buy .btn:not(.btn-ghost):hover{background:#222;color:#fff}
 body[data-page="product"] .btn[data-add][disabled]{background:#000;color:#fff;border-color:#000;opacity:.5}
+.ship-note{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
