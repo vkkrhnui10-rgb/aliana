@@ -1920,3 +1920,7 @@ body[data-page="product"] .size.out::before{content:"";position:absolute;inset:0
   body[data-page="product"] .sizes{flex-wrap:nowrap;gap:6px}
   body[data-page="product"] .size{flex:1 1 0;min-width:0;height:50px}
 }
+@media (max-width:640px){
+  .cats-sec{margin-top:0;padding-block:40px 28px}
+  body[data-page="home"] .cats-sec+.sec-tight{padding-top:14px}
+}
