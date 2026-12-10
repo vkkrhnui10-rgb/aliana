@@ -8,7 +8,7 @@ window.ELIANA = {
   popup: {
     enabled: true,
     id: "newsletter-1",
-    delaySeconds: 12,
+    delaySeconds: 15,
     image: "assets/img/mood-seated.webp",
     title: "תהיי הראשונה לדעת",
     text: "קולקציות חדשות, מבצעים ופריטים שחוזרים למלאי, ישר למייל.",

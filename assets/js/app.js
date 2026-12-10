@@ -212,7 +212,7 @@
     var P = D.popup; if (!P || !P.enabled) return "";
     var body = "<h2>" + esc(P.title) + "</h2>" + (P.text ? "<p>" + esc(P.text) + "</p>" : "") +
       (P.code ? '<button type="button" class="pop-code" data-copy="' + esc(P.code) + '"><b dir="ltr">' + esc(P.code) + "</b><span>" + esc(P.codeNote || "לחיצה להעתקה") + "</span></button>" : "");
-    if (P.form) body += '<form class="fieldset" data-join><div class="field"><label for="pop-name">שם</label><input id="pop-name" name="name" type="text" required autocomplete="given-name"></div><div class="field"><label for="pop-mail">אימייל</label><input id="pop-mail" type="email" required autocomplete="email"></div><button class="btn btn-block">' + esc((P.cta && P.cta.label) || "הצטרפות למועדון") + '</button><p class="club-legal">ההרשמה כוללת הסכמה לקבל עדכונים במייל. אפשר להסיר בכל עת. <a class="link" href="privacy.html">מדיניות פרטיות</a></p></form>';
+    if (P.form) body += '<form class="fieldset" data-join><div class="field"><label for="pop-name">שם (לא חובה)</label><input id="pop-name" name="name" type="text" autocomplete="given-name"></div><div class="field"><label for="pop-mail">אימייל</label><input id="pop-mail" type="email" required autocomplete="email"></div><button class="btn btn-block">' + esc((P.cta && P.cta.label) || "הצטרפות למועדון") + '</button><p class="club-legal">הרשמה = הסכמה לעדכונים במייל, אפשר להסיר בכל עת. <a class="link" href="privacy.html">פרטיות</a></p></form>';
     else if (P.cta) body += '<a class="btn btn-block" href="' + esc(P.cta.href) + '">' + esc(P.cta.label) + "</a>";
     return '<div class="modal" id="m-pop" role="dialog" aria-modal="true" aria-label="' + esc(P.title) + '"><div class="modal-box pop"><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button>" +
       '<div class="pop-grid"><div class="pop-img"><img src="' + esc(P.image) + '" alt="" loading="lazy"></div><div class="pop-body">' + body + '<button type="button" class="pop-skip" data-close>' + esc(P.dismiss || "לא עכשיו") + "</button></div></div></div></div>";
@@ -803,8 +803,10 @@
   if (location.hash === "#sizes" && page === "guides") {} // anchors handled by the browser
     // promo popup: once per popup id, after a pause, never on checkout/cart/account and never over another dialog
     var PO = D.popup;
-    if (PO && PO.enabled && ["checkout", "cart", "account"].indexOf(page) < 0 && store.get("eliana-pop", 0) !== PO.id) {
-      setTimeout(function () { if (!anyOpen()) { store.set("eliana-pop", PO.id); openModal("pop"); } }, (PO.delaySeconds || 8) * 1000);
+    if (PO && PO.enabled && ["checkout", "cart", "account"].indexOf(page) < 0 && store.get("eliana-pop", 0) !== PO.id && !(store.get("eliana-subs") || []).length && !(Date.now() - (+store.get("eliana-pop-t", 0) || 0) < 7 * 864e5)) {
+      var shown = false, fire = function () { if (shown || anyOpen()) return; shown = true; store.set("eliana-pop", PO.id); store.set("eliana-pop-t", Date.now()); openModal("pop"); };
+      setTimeout(function () { if (!shown) fire(); }, (PO.delaySeconds || 15) * 1000);
+      addEventListener("scroll", function sc() { var h = document.documentElement; if (scrollY > (h.scrollHeight - innerHeight) * .5 && scrollY > 600) { removeEventListener("scroll", sc); setTimeout(fire, 800); } }, { passive: true });
     }
   });
 })();
