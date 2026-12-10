@@ -1908,3 +1908,15 @@ body[data-page="product"] .gallery figure,body[data-page="product"] .gallery fig
 @media (min-width:981px){
 body[data-page="product"] .pdp{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,4vw,64px)}
 }
+
+/* PDP size picker like the reference: thin outlined boxes, clear selected state */
+body[data-page="product"] .sizes{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;direction:rtl}
+body[data-page="product"] .size{flex:0 0 auto;min-width:62px;height:52px;padding:0 10px;background:transparent;border:1px solid #d6d0c8;color:var(--ink);font-size:15px;letter-spacing:.03em;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+body[data-page="product"] .size:hover{border-color:#000}
+body[data-page="product"] .size[aria-checked="true"]{background:#fff;border-color:#000;box-shadow:inset 0 0 0 1px #000;font-weight:500}
+body[data-page="product"] .size.out{background:transparent;border-color:#e7e2db;color:#b9b2a8}
+body[data-page="product"] .size.out::before{content:"";position:absolute;inset:0;height:auto;top:0;transform:none;background:linear-gradient(to top left,transparent calc(50% - .5px),#cfc8be calc(50% - .5px),#cfc8be calc(50% + .5px),transparent calc(50% + .5px))}
+@media (max-width:640px){
+  body[data-page="product"] .sizes{flex-wrap:nowrap;gap:6px}
+  body[data-page="product"] .size{flex:1 1 0;min-width:0;height:50px}
+}
