@@ -597,7 +597,10 @@
     $("#dots").innerHTML = p.images.length > 1 ? p.images.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") : "";
     var g = $("#gallery");
     var th = $("#thumbs");
-    function drawThumbs(list, name) { th.innerHTML = list.length > 1 ? list.map(function (src, i) { return '<button type="button" role="tab" class="th' + (i ? "" : " on") + '" data-i="' + i + '" aria-label="תמונה ' + (i + 1) + '" aria-selected="' + (i ? "false" : "true") + '"><img src="' + src.replace(/\.webp$/, "-s.webp") + '" onerror="this.onerror=null;this.src=\'' + src + '\'" alt="" loading="lazy"></button>'; }).join("") : ""; th.hidden = list.length < 2; }
+    function drawThumbs(list, name) { th.innerHTML = list.length > 1 ? list.map(function (src, i) { return '<button type="button" role="tab" class="th' + (i ? "" : " on") + '" data-i="' + i + '" aria-label="תמונה ' + (i + 1) + '" aria-selected="' + (i ? "false" : "true") + '"><img src="' + src.replace(/\.webp$/, "-s.webp") + '" onerror="this.onerror=null;this.src=\'' + src + '\'" alt="" loading="lazy"></button>'; }).join("") : ""; th.hidden = list.length < 2; $("#tcol").hidden = list.length < 2; setTimeout(arrows, 0); }
+    function arrows() { var ov = th.scrollHeight > th.clientHeight + 2; $$(".t-arr").forEach(function (a) { a.style.visibility = ov ? "visible" : "hidden"; }); }
+    $$(".t-arr").forEach(function (a) { a.innerHTML = ic("chev"); a.addEventListener("click", function () { th.scrollBy({ top: +a.dataset.t * th.clientHeight * .8, behavior: "smooth" }); }); });
+    addEventListener("resize", arrows);
     function syncThumbs(i) { $$(".th", th).forEach(function (t, j) { t.classList.toggle("on", i === j); t.setAttribute("aria-selected", i === j ? "true" : "false"); }); var cur = $(".th.on", th); if (cur && th.scrollHeight > th.clientHeight) th.scrollTo({ top: cur.offsetTop - 8, behavior: "smooth" }); }
     drawThumbs(p.images, p.name);
     var gi = 0, n = p.images.length, gc = $("#g-count");

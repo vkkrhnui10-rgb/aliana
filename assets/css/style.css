@@ -1822,3 +1822,21 @@ body[data-page="product"] .pcol{min-width:0}
 @media (max-width:640px){.ftr .col{border-top-color:#e2d9cc}}
 .acc-plus summary,.acc-plus .acc-t{text-decoration:none!important;border-bottom:0!important;background-image:none!important}
 .sec-head .ymal,h2.ymal{font-size:16px!important;font-weight:300!important;letter-spacing:.2em}
+
+/* PDP like the reference: info on the right, photos on the left with a tall thumbnail column */
+@media (min-width:981px){
+body[data-page="product"] .pdp{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+body[data-page="product"] .pdp .buy{order:1}
+body[data-page="product"] .pdp .pcol{order:2}
+.grow{justify-content:center}
+}
+.grow{gap:14px}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(84px,8.6vw,122px);flex:none}
+.tcol[hidden]{display:none}
+.thumbs{width:100%;gap:12px;max-height:calc(100vh - 150px)}
+.th{background:var(--linen);opacity:.7}
+.t-arr{display:grid;place-items:center;width:100%;height:24px;color:var(--muted);transition:color .2s}
+.t-arr:hover{color:var(--ink)}
+.t-arr svg{width:16px;height:16px}
+.t-arr[data-t="-1"] svg{transform:rotate(180deg)}
+@media (max-width:980px){.tcol{display:none}}
