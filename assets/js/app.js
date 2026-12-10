@@ -1,6 +1,9 @@
 /* Eliana storefront — shared behaviour: header, mega menu, drawers, cart, quick add, pages. */
 (function () {
   "use strict";
+  /* accessibility preferences saved by the toolbar are applied before anything else */
+  try { (JSON.parse(localStorage.getItem("eliana-a11y") || "[]") || []).forEach(function (k) { if (/^a11y-[a-z0-9]+$/.test(k)) document.documentElement.classList.add(k); }); } catch (e) {}
+  function reduced() { return matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-still"); }
   var D = window.ELIANA, $ = function (s, r) { return (r || document).querySelector(s); },
       $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var page = document.body.getAttribute("data-page") || "";
@@ -165,7 +168,7 @@
     var mi = 0, ms = $$(".topbar .msg");
     function go(d) { ms[mi].classList.remove("on"); mi = (mi + d + ms.length) % ms.length; ms[mi].classList.add("on"); }
     $$("[data-tb]").forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-tb")); }); });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () { go(1); }, 5000);
+    if (!reduced()) setInterval(function () { go(1); }, 5000);
     // mega menus
     $$("[data-mega]").forEach(function (li) {
       var btn = $("button", li), t;
@@ -183,7 +186,7 @@
 
   function buildFooter() {
     var col = function (title, links) {
-      return '<details class="col" open><summary><h3>' + title + "</h3>" + ic("plus", "icon-sm") + "</summary><ul>" + links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("") + "</ul></details>";
+      return '<details class="col" open><summary><h2>' + title + "</h2>" + ic("plus", "icon-sm") + "</summary><ul>" + links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("") + "</ul></details>";
     };
     var f = '<footer class="ftr"><div class="wrap"><div class="ftr-top"><div class="ftr-brand"><img src="assets/brand/logo-color.svg" alt="Eliana" width="130" height="40">' +
       "<p>אופנה. אצילית. ייחודית.</p>" +
@@ -402,7 +405,7 @@
   function sm(u) { return u.replace(/\.webp$/, "-s.webp"); }
   function card(p) {
     var two = p.images.length > 1, out = !totalStock(p);
-    return '<article class="card rv"><a class="card-media" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' +
+    return '<article class="card rv"><a class="card-media" href="product.html?id=' + p.id + '">' +
       '<img class="main' + (two ? "" : " solo") + '" src="' + p.images[0] + '" srcset="' + sm(p.images[0]) + ' 480w, ' + p.images[0] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="' + esc(p.name) + '" loading="lazy" width="320" height="480">' +
       (two ? '<img class="alt" src="' + p.images[1] + '" srcset="' + sm(p.images[1]) + ' 480w, ' + p.images[1] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="" loading="lazy" width="320" height="480">' : "") +
       '<button class="wish' + (wishGet().indexOf(String(p.id)) > -1 ? " on" : "") + '" type="button" data-wish="' + p.id + '" aria-pressed="' + (wishGet().indexOf(String(p.id)) > -1) + '" aria-label="שמירה למועדפים: ' + esc(p.name) + '">' + ic("heart") + "</button>" +
@@ -425,7 +428,7 @@
       var sl = $$(".hero-slide", hero), dots = $$(".hero-dots button", hero), i = 0, t;
       if (sl.length < 2) return;
       function go(n) { i = (n + sl.length) % sl.length; sl.forEach(function (x, j) { x.classList.toggle("is-on", j === i); }); dots.forEach(function (d, j) { d.classList.toggle("on", j === i); d.setAttribute("aria-selected", j === i ? "true" : "false"); }); }
-      function play() { stop(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; t = setInterval(function () { go(i + 1); }, 6500); }
+      function play() { stop(); if (reduced()) return; t = setInterval(function () { go(i + 1); }, 6500); }
       function stop() { clearInterval(t); }
       dots.forEach(function (d, j) { d.addEventListener("click", function () { go(j); play(); }); });
       hero.addEventListener("mouseenter", stop); hero.addEventListener("mouseleave", play);
@@ -433,7 +436,7 @@
       play();
     })();
     var v = $(".hero-media[data-video]");
-    if (v && v.getAttribute("data-video") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (v && v.getAttribute("data-video") && !reduced()) {
       var vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
       vid.poster = $("img", v).currentSrc || $("img", v).src; vid.src = v.getAttribute("data-video"); vid.setAttribute("aria-hidden", "true");
       vid.addEventListener("canplay", function () { v.replaceChild(vid, $("picture", v) || $("img", v)); }, { once: true });
@@ -642,7 +645,7 @@
       drawThumbs(c.images, p.name); g.scrollLeft = 0; gi = 0; if (n > 1) gc.textContent = "1 / " + n; $$("#dots i").forEach(function (d, j) { d.classList.toggle("on", !j); });
     });
     // sticky add-to-cart bar (phones)
-    var sb = document.createElement("div"); sb.className = "sticky-buy"; sb.id = "sticky-buy";
+    var sb = document.createElement("div"); sb.className = "sticky-buy"; sb.id = "sticky-buy"; sb.setAttribute("role", "region"); sb.setAttribute("aria-label", "קנייה מהירה");
     sb.innerHTML = '<div class="sb-info"><b>' + esc(p.name) + "</b><span>" + money(p.price) + '</span></div><button type="button" class="btn" data-sb>בחירת מידה</button>';
     document.body.appendChild(sb);
     var mainBtn = $("[data-add]", b), sbBtn = $("[data-sb]", sb);
@@ -771,7 +774,7 @@
     var box = btn.parentNode.querySelector(".cats");
     if (!box) return;
     var step = box.clientWidth * 0.6 * parseInt(btn.getAttribute("data-scr"), 10);
-    box.scrollBy({ left: step, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    box.scrollBy({ left: step, behavior: reduced() ? "auto" : "smooth" });
   });
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -855,7 +858,50 @@
   var a = document.createElement("a");
   a.className = "wa-fab"; a.href = "https://wa.me/972543435377"; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "כתבו לנו בוואטסאפ");
   a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
-  document.body.appendChild(a);
+  var w = document.createElement("aside"); w.setAttribute("aria-label", "יצירת קשר בוואטסאפ"); w.appendChild(a); document.body.appendChild(w);
+})();
+
+/* accessibility toolbar: text size, contrast, grayscale, link highlight, readable font, stop motion; saved per visitor */
+(function () {
+  if (document.querySelector(".a11y-w")) return;
+  var root = document.documentElement, KEY = "eliana-a11y";
+  var toggles = [
+    ["a11y-contrast", "ניגודיות גבוהה"], ["a11y-gray", "גווני אפור"], ["a11y-links", "הדגשת קישורים"],
+    ["a11y-font", "גופן קריא"], ["a11y-still", "עצירת תנועה"], ["a11y-cursor", "סמן גדול"]
+  ];
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } }
+  function save() {
+    var on = []; (root.className || "").split(/\s+/).forEach(function (c) { if (/^a11y-[a-z0-9]+$/.test(c)) on.push(c); });
+    try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
+  }
+  function size() { return ["a11y-t1", "a11y-t2", "a11y-t3"].filter(function (c) { return root.classList.contains(c); })[0] || ""; }
+  function setSize(n) { ["a11y-t1", "a11y-t2", "a11y-t3"].forEach(function (c) { root.classList.remove(c); }); if (n > 0) root.classList.add("a11y-t" + n); save(); sync(); }
+  var w = document.createElement("div"); w.className = "a11y-w";
+  var b = document.createElement("button"); b.type = "button"; b.className = "a11y-btn"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "a11y-panel"); b.setAttribute("aria-label", "תפריט נגישות");
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="1.9"/><path d="M5 8.4c4.6 1.2 9.4 1.2 14 0M12 9.6v4.6m0 0-3.2 6m3.2-6 3.2 6"/></svg>';
+  var pn = document.createElement("div"); pn.id = "a11y-panel"; pn.className = "a11y-panel"; pn.hidden = true; pn.setAttribute("role", "dialog"); pn.setAttribute("aria-label", "תפריט נגישות");
+  var h = '<div class="a11y-top"><b>נגישות</b><button type="button" class="a11y-x" data-a="close" aria-label="סגירת תפריט הנגישות">×</button></div><div class="a11y-grid">' +
+    '<button type="button" data-a="inc">הגדלת טקסט <span aria-hidden="true">A+</span></button><button type="button" data-a="dec">הקטנת טקסט <span aria-hidden="true">A−</span></button>';
+  toggles.forEach(function (t) { h += '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + t[1] + "</button>"; });
+  h += '<button type="button" class="a11y-reset" data-a="reset">איפוס הגדרות</button></div><a class="a11y-st" href="accessibility.html">הצהרת נגישות</a>';
+  pn.innerHTML = h; w.appendChild(pn); w.appendChild(b); document.body.appendChild(w);
+  function sync() {
+    pn.querySelectorAll("[data-t]").forEach(function (x) { x.setAttribute("aria-pressed", root.classList.contains(x.getAttribute("data-t")) ? "true" : "false"); });
+    var n = size(); pn.querySelector('[data-a="inc"]').disabled = n === "a11y-t3"; pn.querySelector('[data-a="dec"]').disabled = !n;
+  }
+  function open(v) { pn.hidden = !v; b.setAttribute("aria-expanded", v ? "true" : "false"); if (v) { sync(); var f = pn.querySelector("button:not([disabled])"); if (f) f.focus(); } else b.focus(); }
+  b.addEventListener("click", function () { open(pn.hidden); });
+  w.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pn.hidden) open(false); });
+  pn.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var a = t.getAttribute("data-a"), k = t.getAttribute("data-t"), n = size() ? +size().slice(-1) : 0;
+    if (k) { root.classList.toggle(k); save(); sync(); }
+    else if (a === "inc") setSize(Math.min(3, n + 1));
+    else if (a === "dec") setSize(Math.max(0, n - 1));
+    else if (a === "reset") { (root.className || "").split(/\s+/).forEach(function (c) { if (/^a11y-/.test(c)) root.classList.remove(c); }); save(); sync(); }
+    else if (a === "close") open(false);
+  });
+  sync();
 })();
 
 /* keyboard-only focus ring flag (popup close button) */
