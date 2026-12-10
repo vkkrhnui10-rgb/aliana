@@ -2170,3 +2170,11 @@ body[data-page="about"] .sec-head h2{text-align:center;width:100%}
 @media (max-width:760px){.abt-pic{aspect-ratio:3/2}.abt-pic img{object-position:50% 22%}}
 @media (min-width:761px){.abt-pic{aspect-ratio:16/10;max-height:440px}.abt-pic img{object-position:50% 30%}}
 @media (max-width:760px){.abt-pic{width:100vw;margin-inline:calc(50% - 50vw);max-width:none}.abt{overflow-x:clip}}
+/* about: title set on the photo */
+.abt-pic{position:relative}
+.abt-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(47,36,34,.62));pointer-events:none}
+.abt-cap{position:absolute;z-index:1;inset-inline:0;bottom:0;padding:clamp(16px,3vw,32px);color:#fff;display:flex;flex-direction:column;gap:4px}
+.abt-cap h1{font-size:clamp(32px,4.4vw,60px);font-weight:300;letter-spacing:.05em;line-height:1.1;color:#fff}
+.abt-cap .abt-sub{color:rgba(255,255,255,.88);font-size:var(--fs-base);margin:0;letter-spacing:.04em}
+.abt-copy{gap:12px}
+@media (max-width:760px){.abt-cap{padding:18px 22px}.abt-cap h1{font-size:34px}}
