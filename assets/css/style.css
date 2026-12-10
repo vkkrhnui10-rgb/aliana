@@ -2064,7 +2064,7 @@ body:has(#m-pop.on) .scrim{background:rgba(47,36,34,.26)}
 #m-pop{background:rgba(47,36,34,.26)}
 @media (max-width:640px){
   #m-pop .pop-img{height:132px;max-height:132px}
-  #m-pop .pop-img img{object-position:50% 12%}
+  #m-pop .pop-img img{object-position:50% 15%}
   #m-pop .modal-box>.x{background:rgba(255,255,255,.55)}
 }
 /* magazine v2: clear lead story, compact secondary cards, smaller floating WhatsApp */

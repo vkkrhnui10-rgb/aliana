@@ -9,7 +9,7 @@ window.ELIANA = {
     enabled: true,
     id: "newsletter-2",
     delaySeconds: 15,
-    image: "assets/img/mood-seated.webp",
+    image: "assets/img/mm-three.webp",
     title: "תהיי הראשונה לדעת",
     text: "קולקציות חדשות, מבצעים ופריטים שחוזרים למלאי, ישר למייל.",
     code: "",
