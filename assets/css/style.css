@@ -2169,3 +2169,4 @@ body[data-page="about"] .sec-head h2{text-align:center;width:100%}
 @media (min-width:761px){.abt{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px)}.abt-pic{aspect-ratio:4/3}}
 @media (max-width:760px){.abt-pic{aspect-ratio:3/2}.abt-pic img{object-position:50% 22%}}
 @media (min-width:761px){.abt-pic{aspect-ratio:16/10;max-height:440px}.abt-pic img{object-position:50% 30%}}
+@media (max-width:760px){.abt-pic{width:100vw;margin-inline:calc(50% - 50vw);max-width:none}.abt{overflow-x:clip}}
