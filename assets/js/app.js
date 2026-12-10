@@ -185,7 +185,7 @@
     var col = function (title, links) {
       return '<details class="col" open><summary><h3>' + title + "</h3>" + ic("plus", "icon-sm") + "</summary><ul>" + links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("") + "</ul></details>";
     };
-    var f = '<footer class="ftr"><div class="wrap"><div class="ftr-top"><div class="ftr-brand"><img src="assets/brand/logo.svg" alt="Eliana" width="130" height="40">' +
+    var f = '<footer class="ftr"><div class="wrap"><div class="ftr-top"><div class="ftr-brand"><img src="assets/brand/logo-color.svg" alt="Eliana" width="130" height="40">' +
       "<p>אופנה. אצילית. ייחודית.</p>" +
       '<ul class="ftr-contact"><li><a href="tel:0543435377">054-3435377</a></li><li><a href="mailto:gefencohen.art@gmail.com">gefencohen.art@gmail.com</a></li></ul>' +
       '<div class="social"><a href="https://wa.me/972543435377" aria-label="וואטסאפ" target="_blank" rel="noopener">' + ic("b-wa") + "</a>" +
