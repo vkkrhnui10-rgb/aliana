@@ -197,7 +197,12 @@
       '<nav aria-label="מידע משפטי"><a href="terms.html">תקנון</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav>' +
       '<a href="https://wa.me/972527926282" target="_blank" rel="noopener">עיצוב ופיתוח: הלל רימון</a></div></div></footer>';
     $("#site-footer").outerHTML = f;
-    if (matchMedia("(max-width:640px)").matches) $$(".ftr details.col").forEach(function (d) { d.removeAttribute("open"); });
+    (function () {
+      var mq = matchMedia("(max-width:640px)");
+      function sync() { $$(".ftr details.col").forEach(function (d) { if (mq.matches) d.removeAttribute("open"); else d.setAttribute("open", ""); }); }
+      sync();
+      if (mq.addEventListener) mq.addEventListener("change", sync); else if (mq.addListener) mq.addListener(sync);
+    })();
   }
 
   /* ---------- drawers, dialogs ---------- */
