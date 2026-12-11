@@ -2323,3 +2323,6 @@ html.a11y-contrast body img[src$=".svg"]{filter:invert(1) brightness(2)}
 /* popup: name + email row */
 #m-pop .pop-row{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
 @media (max-width:640px){#m-pop .pop-row{grid-template-columns:1fr 1.35fr;gap:12px}}
+/* English section title sits on the left */
+body[data-page="product"] .sec-head{align-items:flex-start}
+body[data-page="product"] .sec-head h2.ymal{direction:ltr;text-align:left;align-self:flex-start;width:100%}
