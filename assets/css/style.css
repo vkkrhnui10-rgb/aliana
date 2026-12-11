@@ -2320,3 +2320,6 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 @media print{.a11y-w{display:none}}
 html.a11y-contrast body img[src$=".svg"]{filter:invert(1) brightness(2)}
 .ftr-bottom{padding-bottom:64px}
+/* popup: name + email row */
+#m-pop .pop-row{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
+@media (max-width:640px){#m-pop .pop-row{grid-template-columns:1fr 1.35fr;gap:12px}}
