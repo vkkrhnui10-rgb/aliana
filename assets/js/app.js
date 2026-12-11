@@ -126,7 +126,7 @@
     { k: "skirts", label: "חצאיות" },
     { k: "shirts", label: "חולצות" },
     { k: "all", label: "כל הפריטים", href: "shop.html?c=all" },
-    { k: "brand", label: "המותג", links: [["אודות", "about.html"], ["מגזין", "blog.html"], ["מדריכים ומידע שימושי", "guides.html"], ["כרטיס מתנה", "gift-card.html"], ["צור קשר", "contact.html"]], mood: "assets/img/maxi-plaid-front.webp" }
+    { k: "brand", label: "הסיפור שלנו", links: [["אודות", "about.html"], ["מגזין", "blog.html"], ["מדריכים ומידע שימושי", "guides.html"], ["כרטיס מתנה", "gift-card.html"], ["צור קשר", "contact.html"]], mood: "assets/img/maxi-plaid-front.webp" }
   ];
   function subLinks(n) {
     if (n.links) return n.links;
@@ -194,7 +194,7 @@
       '<div class="social"><a href="https://wa.me/972543435377" aria-label="וואטסאפ" target="_blank" rel="noopener">' + ic("b-wa") + "</a>" +
       '<a href="#" data-social="instagram" aria-label="אינסטגרם">' + ic("b-ig") + '</a><a href="#" data-social="facebook" aria-label="פייסבוק">' + ic("b-fb") + "</a></div></div>" +
       col("שירות לקוחות", [["משלוחים והחזרות", "shipping.html"], ["שאלות נפוצות", "faq.html"], ["מדריך מידות", "guides.html#sizes"], ["צור קשר", "contact.html"]]) +
-      col("המותג", [["אודות", "about.html"], ["מגזין", "blog.html"], ["שמירה על הבגד", "guides.html#care"], ["כרטיס מתנה", "gift-card.html"]]) +
+      col("הסיפור שלנו", [["אודות", "about.html"], ["מגזין", "blog.html"], ["שמירה על הבגד", "guides.html#care"], ["כרטיס מתנה", "gift-card.html"]]) +
       col("החשבון", [["החשבון שלי", "account.html"], ["מועדון לקוחות", "account.html"], ["המועדפים שלי", "wishlist.html"], ["סל הקניות", "cart.html"]])+
       '</div><div class="ftr-bottom"><span>© ' + new Date().getFullYear() + " Eliana. כל הזכויות שמורות.</span>" +
       '<nav aria-label="מידע משפטי"><a href="terms.html">תקנון</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav>' +
