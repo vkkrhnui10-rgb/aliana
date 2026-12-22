@@ -2425,3 +2425,17 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
   #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale i{font-size:9px}
   #shop-grid>.card:not(:nth-of-type(4n+1)) .wish{transform:scale(.78);transform-origin:top left}
 }
+
+/* smaller cart suggestions, so they stay secondary to the cart items */
+#d-cart .cart-recs>p{font-size:12.5px;margin-bottom:10px}
+#d-cart .cr-wrap{grid-template-columns:18px minmax(0,1fr) 18px;max-width:380px;margin-inline:auto}
+#d-cart .cr-track{grid-auto-columns:calc((100% - 20px)/3);gap:10px}
+#d-cart .cr-track img{margin-bottom:6px}
+#d-cart .cr-track span{font-size:11.5px;line-height:1.35}
+#d-cart .cr-track small{font-size:11.5px;margin-top:2px}
+#d-cart .cr-arr{width:18px;margin-bottom:36px}
+#d-cart .cr-arr svg{width:16px;height:16px}
+@media (max-width:600px){
+  #d-cart .cr-wrap{max-width:none}
+  #d-cart .cr-track{grid-auto-columns:29%;gap:8px}
+}
