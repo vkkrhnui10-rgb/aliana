@@ -2361,36 +2361,27 @@ body[data-page="product"] .sec-head h2.ymal{direction:ltr;text-align:left;align-
 
 /* ---------- client photos: home hero, mood pair, story ---------- */
 .lhero{position:relative;content-visibility:visible!important}
-.lh-pics{position:relative;overflow:hidden;background:var(--linen)}
+.lh-pics{position:relative;overflow:hidden;background:#f6f6f7;height:clamp(460px,calc(100svh - 130px),720px)}
 .lh-s{margin:0;width:100%;height:100%;overflow:hidden}
-.lh-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
-.lh-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.lh-kicker{letter-spacing:.2em;font-size:13px}
-.lh-copy h1{font-weight:300}
-.lh-copy p{max-width:34ch;text-wrap:balance}
-.lh-copy .link{border-bottom:1px solid currentColor}
+.lh-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:49% 60%}
+.lh-copy{position:absolute;z-index:2;inset-inline:0;top:34px;padding-inline:var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.lh-kicker{letter-spacing:.2em;font-size:13px;color:var(--rose)}
+.lh-copy h1{font-weight:300;color:var(--ink)}
+.lh-copy p{max-width:34ch;text-wrap:balance;color:#4e433f}
+.lh-copy .link{color:var(--ink);border-bottom:1px solid currentColor;margin-top:6px}
+@media (min-width:761px){
+  .lh-pics{height:clamp(460px,calc(100svh - 236px),900px)}
+  .lh-s img{object-position:50% 67%}
+  .lh-copy{inset-inline:auto;left:0;width:42%;top:34%;transform:translateY(-50%);padding-inline:24px}
+  .lh-copy h1{font-size:clamp(30px,3.4vw,52px)}
+}
 @media (prefers-reduced-motion:no-preference){
-  .lh-s img{animation:lhSettle 9s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 60%}
+  .lh-s img{animation:lhSettle 10s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 70%}
   .lh-copy>*{animation:lhUp 1.1s cubic-bezier(.22,1,.36,1) both}
   .lh-copy>:nth-child(2){animation-delay:.15s}.lh-copy>:nth-child(3){animation-delay:.3s}.lh-copy>:nth-child(4){animation-delay:.45s}
 }
 @keyframes lhSettle{from{transform:scale(1.1)}to{transform:scale(1)}}
 @keyframes lhUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (max-width:760px){
-  .lh-pics{height:clamp(440px,calc(100svh - 130px),720px)}
-  .lh-pics::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(28,16,13,.68) 0,rgba(28,16,13,.4) 24%,rgba(28,16,13,0) 50%)}
-  .lh-copy{position:absolute;inset-inline:0;bottom:26px;padding-inline:var(--pad);color:#fff}
-  .lh-copy h1,.lh-copy p{color:#fff}
-}
-@media (min-width:761px){
-  .lhero{display:grid;grid-template-columns:1fr 1fr;height:clamp(440px,calc(100svh - 236px),900px)}
-  .lh-pics{grid-column:2;grid-row:1;min-height:0}
-  .lh-copy{grid-column:1;grid-row:1;justify-content:center;padding:24px var(--pad)}
-  .lh-kicker{color:var(--rose)}
-  .lh-copy h1{color:var(--ink);font-size:clamp(32px,3.6vw,52px)}
-  .lh-copy p{color:var(--muted)}
-  .lh-copy .link{color:var(--ink);margin-top:10px}
-}
 .duo figure{aspect-ratio:2/3}
 .duo img{object-position:50% 50%}
 @media (min-width:761px){.duo{max-width:1100px}.duo figure{aspect-ratio:2/3}}
@@ -2435,8 +2426,19 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
   #d-cart .cr-track{grid-auto-columns:29%;gap:8px}
 }
 
-/* desktop hero: keep the face just under the top edge at any width (offset is relative to the photo width) */
-@media (min-width:761px){
-  .lh-pics .lh-s img{height:auto;margin-top:-48%;transform-origin:50% 25%}
+
+/* compact cards: small sale tag, no quick-add plus */
+.card .card-add{display:none}
+.card .card-info{grid-template-columns:minmax(0,1fr)}
+.card .card-price.has-sale{gap:4px}
+.card .card-price.has-sale .was{font-size:12px}
+.card .sale-box{flex-direction:row;align-items:baseline;gap:6px;padding:1px 6px;font-size:10px;line-height:1.7;white-space:nowrap}
+.card .sale-box b{font-size:12px;font-weight:600}
+.card .badge.sale{width:36px;height:36px;font-size:10.5px}
+.card .badge.sale i{font-size:9.5px}
+@media (max-width:760px){
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box{flex-direction:column;align-items:flex-start;gap:0;font-size:9px;line-height:1.45;padding:1px 4px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box b{font-size:11px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale{width:30px;height:30px;font-size:9px}
+  .row-scroll .sale-box{flex-direction:column;align-items:flex-start;gap:0;line-height:1.5}
 }
-@media (max-width:760px){.lhero .lh-copy .link,.lhero .lh-copy .lh-kicker{color:#fff}}
