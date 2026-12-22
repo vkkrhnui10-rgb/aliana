@@ -2482,3 +2482,8 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
   .lhero .lh-copy p,.lhero .lh-copy .lh-kicker{display:none}
   .lhero .lh-copy{bottom:18px}
 }
+
+/* home categories: keep the three pictures within the screen */
+@media (min-width:761px){
+  .cats-sec .cats{max-width:min(860px,110vh);margin-inline:auto;gap:18px}
+}
