@@ -97,7 +97,7 @@
   }
   function emptyHTML() {
     return '<div class="empty"><img src="assets/brand/orn6.svg" alt="" aria-hidden="true" style="filter:opacity(.45)"><p>הסל עדיין ריק.</p><a class="btn" href="shop.html?c=new">לפריטים החדשים</a></div>' +
-      '<div class="empty-recs"><p class="search-hint">אולי תאהבי</p><div class="empty-grid">' + D.products.filter(function (p) { return p.isNew && totalStock(p); }).slice(0, 2).map(function (p) { return '<a href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="' + esc(p.name) + '" loading="lazy"><span>' + esc(p.name) + '</span><small>' + money(p.price) + '</small></a>'; }).join("") + '</div></div>';
+      '<div class="empty-recs"><p class="search-hint ymal-h" dir="ltr">YOU MAY ALSO LIKE</p><div class="empty-grid">' + D.products.filter(function (p) { return p.isNew && totalStock(p); }).slice(0, 2).map(function (p) { return '<a href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="' + esc(p.name) + '" loading="lazy"><span>' + esc(p.name) + '</span><small>' + money(p.price) + '</small></a>'; }).join("") + '</div></div>';
   }
   function renderCartDrawer() {
     var b = $("#cart-body"), f = $("#cart-foot"); if (!b) return;
@@ -108,14 +108,22 @@
     var T = 499, tot = cartTotal(), bar = $("#ship-bar");
     var old = $("#cart-recs"); if (old) old.remove();
     if (cart.length) {
-      var inCart = cart.map(function (l) { return l.id; }), recs = D.products.filter(function (p) { return inCart.indexOf(p.id) < 0 && totalStock(p); }).slice(0, 2);
-      if (recs.length) { var rd = document.createElement("div"); rd.id = "cart-recs"; rd.className = "cart-recs"; rd.innerHTML = "<p>אולי תאהבי גם</p><div>" + recs.map(function (p) { return '<a href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="' + esc(p.name) + '" loading="lazy"><span>' + esc(p.name) + "</span><small>" + money(p.price) + "</small></a>"; }).join("") + "</div>"; b.appendChild(rd); }
+      var inCart = cart.map(function (l) { return l.id; }), recs = D.products.filter(function (p) { return inCart.indexOf(p.id) < 0 && totalStock(p); }).slice(0, 8);
+      if (recs.length) {
+        var chev = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d > 0 ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7") + '"/></svg>'; };
+        var rd = document.createElement("div"); rd.id = "cart-recs"; rd.className = "cart-recs";
+        rd.innerHTML = '<p dir="ltr">YOU MAY ALSO LIKE</p><div class="cr-wrap"><button type="button" class="cr-arr cr-back" data-recs="1" aria-label="הקודמים">' + chev(1) + '</button><div class="cr-track">' +
+          recs.map(function (p) { return '<a href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="' + esc(p.name) + '" loading="lazy"><span>' + esc(p.name) + "</span><small>" + money(p.price) + "</small></a>"; }).join("") +
+          '</div><button type="button" class="cr-arr cr-fwd" data-recs="-1" aria-label="הבאים">' + chev(-1) + "</button></div>";
+        b.appendChild(rd);
+      }
       if (!bar) { bar = document.createElement("div"); bar.id = "ship-bar"; bar.className = "ship-bar"; b.insertBefore(bar, b.firstChild); }
       bar.innerHTML = '<p>' + (tot >= T ? 'המשלוח אליך חינם' : 'עוד <b>' + money(T - tot) + '</b> למשלוח חינם') + '</p><i><u style="width:' + Math.min(100, Math.round(tot / T * 100)) + '%"></u></i>';
     }
   }
   document.addEventListener("click", function (e) {
     var q = e.target.closest("[data-q]"); if (q) { changeQty(+q.getAttribute("data-q"), +q.getAttribute("data-d")); return; }
+    var sc = e.target.closest("[data-recs]"); if (sc) { var tr = sc.parentNode.querySelector(".cr-track"); tr.scrollBy({ left: +sc.getAttribute("data-recs") * tr.clientWidth, behavior: "smooth" }); return; }
     var r = e.target.closest("[data-rm]"); if (r) { cart.splice(+r.getAttribute("data-rm"), 1); saveCart(); }
   });
 
@@ -162,7 +170,7 @@
       '<nav aria-label="ראשי"><ul class="nav">' + nav + "</ul></nav>" +
       '<a class="mini-logo" href="index.html" aria-label="Eliana, לדף הבית"><img src="assets/brand/logo.svg" alt="Eliana" width="104" height="32"></a>' +
       '<div class="hdr-tools end"><a class="wish-link" href="wishlist.html" aria-label="המועדפים שלי">' + ic("heart") + '<span class="count" data-wish-count></span></a><a class="acct" href="account.html" aria-label="החשבון שלי">' + ic("user") + "</a>" +
-      '<button type="button" data-open="cart" aria-label="סל הקניות">' + ic("bag") + '<span class="count" data-cart></span></button></div></div></header>';
+      '<button type="button" data-open="cart" aria-label="עגלת קניות">' + ic("bag") + '<span class="count" data-cart></span></button></div></div></header>';
     $("#site-header").outerHTML = h;
     // announcement rotation
     var mi = 0, ms = $$(".topbar .msg");
@@ -195,7 +203,7 @@
       '<a href="#" data-social="instagram" aria-label="אינסטגרם">' + ic("b-ig") + '</a><a href="#" data-social="facebook" aria-label="פייסבוק">' + ic("b-fb") + "</a></div></div>" +
       col("שירות לקוחות", [["משלוחים והחזרות", "shipping.html"], ["שאלות נפוצות", "faq.html"], ["מדריך מידות", "guides.html#sizes"], ["צור קשר", "contact.html"]]) +
       col("הסיפור שלנו", [["אודות", "about.html"], ["מגזין", "blog.html"], ["שמירה על הבגד", "guides.html#care"], ["כרטיס מתנה", "gift-card.html"]]) +
-      col("החשבון", [["החשבון שלי", "account.html"], ["מועדון לקוחות", "account.html"], ["המועדפים שלי", "wishlist.html"], ["סל הקניות", "cart.html"]])+
+      col("החשבון", [["החשבון שלי", "account.html"], ["מועדון לקוחות", "account.html"], ["המועדפים שלי", "wishlist.html"], ["עגלת קניות", "cart.html"]])+
       '</div><div class="ftr-bottom"><span>© ' + new Date().getFullYear() + " Eliana. כל הזכויות שמורות.</span>" +
       '<nav aria-label="מידע משפטי"><a href="terms.html">תקנון</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav>' +
       '<a href="https://wa.me/972527926282" target="_blank" rel="noopener">עיצוב ופיתוח: הלל רימון</a></div></div></footer>';
@@ -230,9 +238,9 @@
       '<aside class="drawer start" id="d-search" role="dialog" aria-modal="true" aria-label="חיפוש"><div class="drawer-head"><h2>חיפוש</h2><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
       '<div class="drawer-body"><label class="search-field">' + ic("search") + '<span class="sr-only">מה מחפשים?</span><input id="q" type="search" placeholder="מה מחפשים?" autocomplete="off"></label>' +
       '<div id="search-out"></div></div></aside>' +
-      '<aside class="drawer end" id="d-cart" role="dialog" aria-modal="true" aria-label="סל הקניות"><div class="drawer-head"><h2>סל הקניות<span class="cnt" id="cart-cnt"></span></h2><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
-      '<div class="drawer-body" id="cart-body"></div><div class="drawer-foot" id="cart-foot"><div class="sum-row"><span>סכום ביניים</span><span id="cart-sub"></span></div>' +
-      '<p class="note" style="margin-bottom:16px">משלוח וקופונים בשלב התשלום.</p><a class="btn btn-block" href="checkout.html">' + ic("lock", "icon-sm") + 'למעבר לתשלום</a><a class="btn btn-ghost btn-block" href="cart.html" style="margin-top:10px">לצפייה בסל</a></div></aside>' +
+      '<aside class="drawer end" id="d-cart" role="dialog" aria-modal="true" aria-label="עגלת קניות"><div class="drawer-head"><h2>עגלת קניות<span class="cnt" id="cart-cnt"></span></h2><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
+      '<div class="drawer-body" id="cart-body"></div><div class="drawer-foot" id="cart-foot"><div class="sum-row"><span>סה״כ לפריטים:</span><span id="cart-sub"></span></div>' +
+      '<a class="btn btn-block cart-pay" href="checkout.html">לתשלום</a></div></aside>' +
       '<aside class="drawer start" id="d-menu" role="dialog" aria-modal="true" aria-label="תפריט"><div class="drawer-head"><img src="assets/brand/logo.svg" alt="Eliana" style="height:30px;width:auto"><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
       '<div class="drawer-body"><ul class="mm">' + mobileNav + '</ul><div class="mm-foot"><a href="account.html">' + ic("user", "icon-sm") + 'החשבון שלי</a><a href="contact.html">' + ic("mail", "icon-sm") + 'צור קשר</a></div>' +
       '<a class="mm-photo" href="shop.html?c=new"><img src="assets/img/mm-three.webp" alt="" loading="lazy"><span>לקולקציה החדשה</span></a>' +
