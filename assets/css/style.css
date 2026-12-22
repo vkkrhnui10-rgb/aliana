@@ -2358,3 +2358,47 @@ body[data-page="product"] .sec-head h2.ymal{direction:ltr;text-align:left;align-
   #d-cart .drawer-foot{padding-block:14px 18px}
   #d-cart .cart-pay{height:50px}
 }
+
+/* ---------- client photos: home hero, mood pair, story ---------- */
+.lhero{position:relative;content-visibility:visible!important}
+.lh-pics{position:relative;height:min(78svh,660px);overflow:hidden;background:var(--linen)}
+.lh-s{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0}
+.lh-s:first-child{opacity:1}
+.lh-s img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.lh-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px var(--pad) 4px}
+.lh-kicker{color:var(--rose);letter-spacing:.2em;font-size:13px}
+.lh-copy h1{font-weight:300}
+.lh-copy p{color:var(--muted);max-width:34ch}
+.lh-copy .link{color:var(--ink);border-bottom:1px solid var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .lh-s{animation:lhFade 18s ease-in-out infinite}
+  .lh-s:first-child{opacity:0;animation-delay:-1.8s}
+  .lh-s:nth-child(2){animation-delay:4.2s}
+  .lh-s:nth-child(3){animation-delay:10.2s}
+  .lh-s img{animation:lhZoom 18s linear infinite;animation-delay:inherit}
+}
+@keyframes lhFade{0%{opacity:0}10%,33.3%{opacity:1}43.3%,100%{opacity:0}}
+@keyframes lhZoom{0%{transform:scale(1)}45%,100%{transform:scale(1.08)}}
+@media (min-width:761px){
+  .lh-pics{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr);gap:4px;height:clamp(520px,calc(100vh - 233px),860px);background:var(--paper)}
+  .lh-s,.lh-s:first-child{position:relative;inset:auto;opacity:1}
+  .lh-pics::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,16,13,.66) 0,rgba(28,16,13,.34) 22%,rgba(28,16,13,0) 48%);pointer-events:none}
+  .lh-copy{position:absolute;inset-inline:0;bottom:34px;padding-block:0;z-index:2}
+  .lh-kicker,.lh-copy h1,.lh-copy p,.lh-copy .link{color:#fff}
+  .lh-copy .link{border-bottom-color:#fff}
+  .lh-copy p{max-width:52ch}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .lh-s,.lh-s:first-child{animation:lhIn 1.4s cubic-bezier(.22,1,.36,1) both}
+  .lh-s:nth-child(2){animation-delay:.25s}
+  .lh-s:nth-child(3){animation-delay:.5s}
+  .lh-s img{animation:lhBreathe 14s ease-in-out infinite alternate;animation-delay:inherit}
+}
+@keyframes lhIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes lhBreathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+.duo figure{aspect-ratio:2/3}
+.duo img{object-position:50% 50%}
+@media (min-width:761px){.duo{max-width:1100px}.duo figure{aspect-ratio:2/3}}
+@media (max-width:640px){.duo figure{aspect-ratio:2/3}}
+body[data-page="home"] .band img{object-position:50% 46%}
+.abt-pic img.abt-life{object-position:50% 46%}
