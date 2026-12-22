@@ -2402,3 +2402,26 @@ body[data-page="product"] .sec-head h2.ymal{direction:ltr;text-align:left;align-
 @media (max-width:640px){.duo figure{aspect-ratio:2/3}}
 body[data-page="home"] .band img{object-position:50% 46%}
 .abt-pic img.abt-life{object-position:50% 46%}
+
+/* ---------- sale note under the price ---------- */
+.card-price.has-sale{display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal}
+.card .card-price.has-sale .was{margin:0;font-size:var(--fs-sm)}
+.sale-box{display:flex;flex-direction:column;background:#c8201a;color:#fff;padding:3px 7px;font-size:12px;line-height:1.45;max-width:100%}
+.sale-box b{font-weight:600;font-size:14px}
+
+/* ---------- category layout: one large, three small ---------- */
+body[data-page="shop"] #shop-grid:not(.is-empty){grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 16px;max-width:980px;margin-inline:auto}
+body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justify-self:center;width:min(100%,620px)}
+@media (max-width:760px){
+  body[data-page="shop"] #shop-grid:not(.is-empty){gap:26px 4px}
+  body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){width:100%}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-info{grid-template-columns:minmax(0,1fr);padding-top:8px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-add{display:none}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-name{font-size:11.5px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-price,#shop-grid>.card:not(:nth-of-type(4n+1)) .was{font-size:12px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box{font-size:9.5px;padding:2px 4px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box b{font-size:12px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale{width:34px;height:34px;top:5px;inset-inline-start:5px;font-size:10px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale i{font-size:9px}
+  #shop-grid>.card:not(:nth-of-type(4n+1)) .wish{transform:scale(.78);transform-origin:top left}
+}

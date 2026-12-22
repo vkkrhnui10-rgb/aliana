@@ -420,7 +420,9 @@
       (out ? '<span class="badge out">אזל</span>' : p.oldPrice ? '<span class="badge sale"><i>SALE</i>-' + Math.round((1 - p.price / p.oldPrice) * 100) + '%</span>' : p.isNew ? '<span class="badge">NEW</span>' : "") + "</a>" +
       '<div class="card-info"><a class="card-name" href="product.html?id=' + p.id + '">' + esc(p.name) + "</a>" +
       (out ? "" : '<button class="card-add" type="button" data-quick="' + p.id + '" aria-label="הוספה מהירה: ' + esc(p.name) + '">' + ic("plus") + "</button>") +
-      '<span class="card-price">' + (p.oldPrice ? '<s class="was">' + p.oldPrice.toLocaleString("he-IL") + '</s> ' : "") + money(p.price) + "</span></div></article>";
+      (p.oldPrice
+        ? '<span class="card-price has-sale"><s class="was">' + money(p.oldPrice) + '</s><span class="sale-box"><b>' + money(p.price) + '</b><span><bdi dir="ltr">-' + Math.round((1 - p.price / p.oldPrice) * 100) + "%</bdi>" + (D.saleEnd ? ' · עד <bdi dir="ltr">' + esc(D.saleEnd) + "</bdi>" : "") + "</span></span></span>"
+        : '<span class="card-price">' + money(p.price) + "</span>") + "</div></article>";
   }
   window.elCard = card;
 
@@ -529,6 +531,7 @@
       var g = $("#shop-grid"), before = shown, mo = $("#more");
       shown = Math.min(curL.length, shown + step);
       g.insertAdjacentHTML("beforeend", curL.slice(before, shown).map(card).join(""));
+      $$(".card:nth-of-type(4n+1) img", g).forEach(function (m) { m.sizes = "(max-width:760px) 100vw, 640px"; });
       if (mo) { mo.hidden = shown >= curL.length; if (mo.hidden) mo.innerHTML = ""; else if (moIO) { moIO.unobserve(mo); moIO.observe(mo); } }
       reveal();
     }

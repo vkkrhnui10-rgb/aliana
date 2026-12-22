@@ -2,6 +2,8 @@
    SAMPLE DATA for the front-end preview. In production every field below comes from Brainerce
    (products, variants per size, stock, prices). Prices here are placeholders, not the brand's prices. */
 window.ELIANA = {
+  // DEMO: end of the current sale, shown under sale prices. Replace with a real date, or set "" to hide it.
+  saleEnd: "31/12, 22:00",
   // social profiles: fill in the real URLs (until then the icons stay visible but do not navigate)
   social: { instagram: "", facebook: "" },
   // promo popup (edit freely). Change "id" to show it again to everyone who closed the previous one.
