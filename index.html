@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500;600&family=Assistant:wght@500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500;600&family=Assistant:wght@500;600&display=swap"></noscript>
-<link rel="preload" as="image" href="assets/img/life-road.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/life-braid.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="assets/img/life-road.webp" media="(min-width:761px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>if("IntersectionObserver"in window){document.documentElement.classList.add("anim");addEventListener("error",function(){document.documentElement.classList.remove("anim")})}</script>
 </head>
@@ -20,7 +20,7 @@
 <main id="main">
 <section class="lhero" aria-label="קולקציית החורף">
   <div class="lh-pics">
-    <figure class="lh-s"><img src="assets/img/life-road.webp" alt="אישה בשמלה חומה הולכת בדרך מתפתלת" width="1600" height="1066" fetchpriority="high"></figure>
+    <figure class="lh-s"><picture><source media="(max-width:760px)" srcset="assets/img/life-braid.webp"><img src="assets/img/life-road.webp" alt="אישה בשמלה חומה הולכת בדרך מתפתלת" width="1600" height="1066" fetchpriority="high"></picture></figure>
   </div>
   <div class="lh-copy">
     <span class="lh-kicker">Eliana</span>
@@ -31,18 +31,13 @@
 </section>
 
 <section class="duo wrap" aria-label="אווירה">
-  <figure class="rv rv-pic"><img src="assets/img/life-braid.webp" alt="שמלת זית עם צמה וזר פרחים" decoding="async" loading="lazy"></figure>
+  <figure class="rv rv-pic"><img src="assets/img/life-olive.webp" alt="שמלת זית ארוכה וזר פרחים" decoding="async" loading="lazy"></figure>
   <figure class="rv rv-pic"><img src="assets/img/life-hands.webp" alt="שמלה מודפסת, צילום קרוב של הידיים" decoding="async" loading="lazy"></figure>
 </section>
 
 <section class="sec wrap cats-sec" aria-labelledby="cats-h">
   <div class="sec-head"><h2 id="cats-h">קטגוריות</h2></div>
-  <div class="cats-wrap"><button class="scr-btn scr-prev" type="button" aria-label="הקודם" data-scr="1"><span data-icon="right"></span></button><div class="cats"><a class="cat" href="shop.html?c=dresses"><div class="cat-media rv rv-pic"><img src="assets/img/cat-dresses-5.webp" alt="" loading="lazy"></div><div class="cat-label">שמלות</div></a><a class="cat" href="shop.html?c=shirts"><div class="cat-media rv rv-pic"><img src="assets/img/cat-shirts.webp" alt="" loading="lazy"></div><div class="cat-label">חולצות</div></a><a class="cat" href="shop.html?c=dresses&amp;s=evening"><div class="cat-media rv rv-pic"><img src="assets/img/cat-evening.webp" alt="" loading="lazy"></div><div class="cat-label">שמלות ערב</div></a><a class="cat" href="shop.html?c=new"><div class="cat-media rv rv-pic"><img src="assets/img/cat-new.webp" alt="" loading="lazy"></div><div class="cat-label">חדש באתר</div></a><a class="cat" href="shop.html?c=all"><div class="cat-media rv rv-pic"><img src="assets/img/cat-all.webp" alt="" loading="lazy"></div><div class="cat-label">כל הפריטים</div></a></div><button class="scr-btn scr-next" type="button" aria-label="הבא" data-scr="-1"><span data-icon="left"></span></button></div>
-</section>
-
-<section class="sec-tight wrap">
-  <div class="sec-head"><h2>חדש באתר</h2><a class="link" href="shop.html?c=new">לכל החדשים</a></div>
-  <div class="row-scroll" id="row-new"></div>
+  <div class="cats"><a class="cat" href="shop.html?c=dresses"><div class="cat-media rv rv-pic"><img src="assets/img/cat-dresses-5.webp" alt="" loading="lazy"></div><div class="cat-label">שמלות</div></a><a class="cat" href="shop.html?c=skirts"><div class="cat-media rv rv-pic"><img src="assets/img/w271249-01.webp" alt="" loading="lazy"></div><div class="cat-label">חצאיות</div></a><a class="cat" href="shop.html?c=shirts"><div class="cat-media rv rv-pic"><img src="assets/img/cat-shirts.webp" alt="" loading="lazy"></div><div class="cat-label">חולצות</div></a></div>
 </section>
 
 <section class="split sec-gap" aria-labelledby="split-h" style="margin-top:var(--sec)">
@@ -53,11 +48,6 @@
     <p>באליאנה כל פריט נוצר במיוחד בשבילך, מהבד שנבחר בקפידה ועד התפר האחרון. שמלות בגזרה נקייה ובפרטים עדינים, ליום רגיל, לשבת ולאירועים.</p>
     <a class="link" href="shop.html?c=dresses&amp;s=evening">לשמלות הערב</a>
   </div>
-</section>
-
-<section class="sec wrap">
-  <div class="sec-head"><h2>שמלות נבחרות</h2><a class="link" href="shop.html?c=dresses">לכל השמלות</a></div>
-  <div class="grid" id="row-dresses"></div>
 </section>
 
 <section class="club sec" aria-labelledby="club-h">

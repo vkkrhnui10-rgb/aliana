@@ -236,7 +236,7 @@
     }).join("");
     var html = '<div class="scrim" data-close></div>' +
       '<aside class="drawer start" id="d-search" role="dialog" aria-modal="true" aria-label="חיפוש"><div class="drawer-head"><h2>חיפוש</h2><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
-      '<div class="drawer-body"><label class="search-field">' + ic("search") + '<span class="sr-only">מה מחפשים?</span><input id="q" type="search" placeholder="מה מחפשים?" autocomplete="off"></label>' +
+      '<div class="drawer-body"><label class="search-field">' + ic("search") + '<span class="sr-only">מה את מחפשת?</span><input id="q" type="search" placeholder="מה את מחפשת?" autocomplete="off"></label>' +
       '<div id="search-out"></div></div></aside>' +
       '<aside class="drawer end" id="d-cart" role="dialog" aria-modal="true" aria-label="עגלת קניות"><div class="drawer-head"><h2>עגלת קניות<span class="cnt" id="cart-cnt"></span></h2><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button></div>" +
       '<div class="drawer-body" id="cart-body"></div><div class="drawer-foot" id="cart-foot"><div class="sum-row"><span>סה״כ לפריטים:</span><span id="cart-sub"></span></div>' +
@@ -246,6 +246,7 @@
       '<a class="mm-photo" href="shop.html?c=new"><img src="assets/img/mm-three.webp" alt="" loading="lazy"><span>לקולקציה החדשה</span></a>' +
       '<div class="mm-social"><a href="#" data-social="instagram" aria-label="אינסטגרם">' + ic("b-ig") + '</a><a href="#" data-social="facebook" aria-label="פייסבוק">' + ic("b-fb") + '</a></div></div></aside>' +
       '<div class="modal" id="m-quick" role="dialog" aria-modal="true" aria-label="הוספה מהירה"><div class="modal-box"><button class="x" data-close aria-label="סגירה">' + ic("close") + '</button><div id="quick-body"></div></div></div>' +
+      '<div class="modal" id="m-notify" role="dialog" aria-modal="true" aria-label="עדכון על מלאי"><div class="modal-box notify-box"><button class="x" data-close aria-label="סגירה">' + ic("close") + '</button><div id="notify-body"></div></div></div>' +
       '<div class="modal" id="m-sizes" role="dialog" aria-modal="true" aria-label="מדריך מידות"><div class="modal-box" style="width:min(720px,100%)"><button class="x" data-close aria-label="סגירה">' + ic("close") + "</button>" + sizeGuideHTML() + "</div></div>" +
       popupHTML();
     document.body.insertAdjacentHTML("beforeend", html);
@@ -257,10 +258,12 @@
       var sg = e.target.closest("[data-sizeguide]"); if (sg) { e.preventDefault(); openModal("sizes"); }
       var hb = e.target.closest("[data-wish]"); if (hb) { e.preventDefault(); wishToggle(hb.getAttribute("data-wish")); return; }
       var qa = e.target.closest("[data-quick]"); if (qa) { e.preventDefault(); openQuick(qa.getAttribute("data-quick")); }
+      var nl = e.target.closest("[data-notify]"); if (nl) { e.preventDefault(); openNotify(nl.getAttribute("data-notify"), nl.getAttribute("data-nsize")); }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
     $("#q").addEventListener("input", runSearch);
     document.addEventListener("submit", function (e) {
+      if (e.target.matches("[data-stock]")) { e.preventDefault(); var f = e.target, list = store.get("eliana-stock", []); list.push({ id: f.getAttribute("data-stock"), size: f.getAttribute("data-nsize"), name: f.elements.name.value.trim(), email: f.elements.email.value.trim() }); store.set("eliana-stock", list); $("#notify-body").innerHTML = '<h2>תודה!</h2><p class="muted">רשמנו את הפרטים.</p>'; return; }
       if (e.target.matches("[data-join]")) { e.preventDefault(); try { var sb = store.get("eliana-subs") || []; var nm = e.target.querySelector("[name=name]"), ml = e.target.querySelector("input[type=email]"); sb.push({ name: nm ? nm.value.trim() : "", email: ml ? ml.value.trim() : "", at: Date.now() }); store.set("eliana-subs", sb); } catch (x) {} store.set("eliana-pop", (D.popup && D.popup.id) || 1); closeAll(); e.target.reset(); toast("נרשמת למועדון. תודה!"); }
     });
   }
@@ -309,12 +312,7 @@
   }
   function recent() { return store.get("eliana-recent", []); }
   function addRecent(q) { q = q.trim(); if (!q) return; var r = recent().filter(function (x) { return x !== q; }); r.unshift(q); store.set("eliana-recent", r.slice(0, 5)); }
-  function popularHTML() {
-    var r = recent(), newer = D.products.filter(function (p) { return p.isNew && totalStock(p); }).slice(0, 4);
-    return (r.length ? '<p class="search-hint">חיפושים אחרונים</p><div class="search-tags">' + r.map(function (x) { return '<button type="button" data-sq="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + "</div>" : "") +
-      '<p class="search-hint">חיפושים נפוצים</p><div class="search-tags"><a href="shop.html?c=dresses&s=maxi">שמלות מקסי</a><a href="shop.html?c=dresses&s=evening">שמלות ערב</a><a href="shop.html?c=shirts&s=knit">סריגים</a><a href="shop.html?c=new">חדש באתר</a></div>' +
-      '<p class="search-hint">חדש באתר</p><div class="sr-grid">' + newer.map(srCard).join("") + "</div>";
-  }
+  function popularHTML() { return ""; }
   function srCard(p) { return '<a class="sr-card" href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="" loading="lazy"><b>' + esc(p.name) + "</b><span>" + (p.oldPrice ? "<s>" + money(p.oldPrice) + "</s> " : "") + money(p.price) + "</span></a>"; }
   function srRow(p, v) { return '<a class="sr-row" href="product.html?id=' + p.id + '" data-save="' + esc(v) + '"><img src="' + p.images[0] + '" alt="" loading="lazy"><span class="sr-t"><b>' + hl(p.name, v) + '</b><span>' + (p.oldPrice ? "<s>" + money(p.oldPrice) + "</s> " : "") + money(p.price) + "</span></span></a>"; }
   function runSearch() {
@@ -349,10 +347,18 @@
         return '<button type="button" class="size' + (out ? " out" : "") + '" role="radio" aria-checked="false" data-size="' + s + '"' + (out ? ' aria-disabled="true" title="אזל במידה הזו"' : "") + ">" + s + "</button>";
       }).join("") + "</div></div>";
   }
+  function notifyLink(p, size) { return '<button type="button" class="notify-link" data-notify="' + p.id + '" data-nsize="' + size + '">רוצה להיות ראשונה לדעת כשהמלאי מתעדכן?</button>'; }
+  function openNotify(id, size) {
+    var p = byId(id); if (!p) return;
+    $("#notify-body").innerHTML = '<h2>נעדכן אותך</h2><p class="muted">' + esc(p.name) + (size ? " · מידה " + size : "") + '</p>' +
+      '<form class="notify-form" data-stock="' + p.id + '" data-nsize="' + size + '"><label class="sr-only" for="nt-name">שם</label><input id="nt-name" name="name" placeholder="שם" required autocomplete="name">' +
+      '<label class="sr-only" for="nt-mail">אימייל</label><input id="nt-mail" name="email" type="email" placeholder="כתובת אימייל" required autocomplete="email"><button class="btn btn-block">עדכנו אותי</button></form>';
+    openModal("notify");
+  }
   function bindBuy(root, p) {
     var chosen = null, btn = $("[data-add]", root), st = $(".stock", root), sel = $("[data-sel]", root), all = totalStock(p);
     function upd() {
-      if (!all) { btn.disabled = true; btn.textContent = "אזל מהמלאי"; st.textContent = "הפריט אזל. אפשר לכתוב לנו בוואטסאפ ונעדכן כשיחזור."; st.className = "stock ok"; return; }
+      if (!all) { btn.disabled = true; btn.textContent = "אזל מהמלאי"; st.innerHTML = "הפריט אזל כרגע" + notifyLink(p, ""); st.className = "stock ok"; return; }
       btn.disabled = false;
       btn.innerHTML = chosen ? "הוספה לסל" : "בחרי מידה";
       var n = chosen ? p.stock[chosen] : 0;
@@ -361,7 +367,7 @@
     }
     $$(".size", root).forEach(function (b) {
       b.addEventListener("click", function () {
-        if (b.classList.contains("out")) { st.className = "stock"; st.textContent = "מידה " + b.dataset.size + " אזלה כרגע"; return; }
+        if (b.classList.contains("out")) { st.className = "stock"; st.innerHTML = "מידה " + b.dataset.size + " אזלה כרגע" + notifyLink(p, b.dataset.size); return; }
         $$(".size", root).forEach(function (x) { x.setAttribute("aria-checked", "false"); });
         b.setAttribute("aria-checked", "true"); chosen = b.dataset.size; sel.textContent = chosen; upd();
       });

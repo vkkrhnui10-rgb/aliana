@@ -2442,3 +2442,43 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
   #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale{width:30px;height:30px;font-size:9px}
   .row-scroll .sale-box{flex-direction:column;align-items:flex-start;gap:0;line-height:1.5}
 }
+
+/* hero caption at the bottom, on the photo */
+.lhero .lh-pics{position:relative}
+.lhero .lh-pics::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(28,16,13,.66) 0,rgba(28,16,13,.38) 24%,rgba(28,16,13,0) 50%)}
+.lhero .lh-s picture{display:block;width:100%;height:100%}
+.lhero .lh-copy{top:auto;bottom:28px;transform:none;gap:6px}
+.lhero .lh-copy :is(.lh-kicker,h1,p,.link){color:#fff}
+@media (max-width:760px){.lhero .lh-s img{object-position:50% 30%}}
+@media (min-width:761px){
+  .lhero .lh-copy{left:auto;right:0;width:38%;bottom:36px;top:auto}
+  .lhero .lh-pics::after{background:linear-gradient(to top,rgba(28,16,13,.62) 0,rgba(28,16,13,.34) 28%,rgba(28,16,13,0) 56%),linear-gradient(to left,rgba(28,16,13,.22) 0,rgba(28,16,13,0) 45%)}
+}
+/* desktop: caption centred at the bottom like before; photo bottom-aligned so the road sits under the text */
+@media (min-width:761px){
+  .lhero .lh-s img{object-position:50% 100%;transform-origin:50% 100%}
+  .lhero .lh-copy{left:0;right:0;width:auto;bottom:22px;gap:4px}
+  .lhero .lh-copy h1{font-size:clamp(28px,2.6vw,42px)}
+  .lhero .lh-copy p{max-width:60ch}
+  .lhero .lh-pics::after{background:linear-gradient(to top,rgba(28,16,13,.66) 0,rgba(28,16,13,.42) 22%,rgba(28,16,13,0) 48%)}
+}
+
+/* categories: three, centred */
+.cats-sec .cats{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,28px);max-width:900px;margin-inline:auto;padding:0;overflow:visible}
+/* top menu slightly see-through while scrolling */
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hdr.scrolled{background:rgba(255,255,255,.82)}
+.hdr.scrolled::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* stock alert */
+.notify-link{display:block;margin-top:6px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-align:start}
+.notify-box{width:min(420px,100%);padding:34px 26px 28px;text-align:center}
+.notify-form{display:grid;gap:10px;margin-top:18px}
+.notify-form input{height:48px;border:1px solid var(--line);padding:0 12px;font:inherit;width:100%;background:#fff}
+/* desktop hero: keep the whole figure above the caption */
+@media (min-width:761px){
+  .lhero .lh-s img{object-position:50% 84%;transform-origin:50% 78%}
+}
+@media (min-width:761px) and (max-height:900px){
+  .lhero .lh-copy p,.lhero .lh-copy .lh-kicker{display:none}
+  .lhero .lh-copy{bottom:18px}
+}
