@@ -2527,3 +2527,10 @@ body[data-page="shop"] #shop-grid>.card:first-of-type{grid-column:1/-1;justify-s
 /* breathing room between the story and the club */
 body[data-page="home"] .band{margin-bottom:clamp(44px,6vw,80px)}
 .band h2{text-wrap:balance}
+
+/* phone: the cover, then two in a row */
+@media (max-width:760px){
+  body[data-page="shop"] #shop-grid:not(.is-empty){grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 8px}
+  body[data-page="shop"] #shop-grid>.card:not(:first-of-type) .card-name{font-size:13px}
+  body[data-page="shop"] #shop-grid>.card:not(:first-of-type) :is(.card-price,.was){font-size:13px}
+}
