@@ -2607,3 +2607,7 @@ body[data-page="account"] .panel h2,body[data-page="account"] .panel h3{font-wei
 body[data-page="account"] .panel input{min-height:44px;height:44px}
 body[data-page="account"] .btn-block{min-height:46px;font-weight:300}
 @media(max-width:760px){body[data-page="account"] :is(.a11y-btn,.wa-fab){scale:.8}}
+
+/* made-for-you title in the handwriting face */
+.split h2#split-h{font-size:clamp(42px,3.8vw,62px);line-height:1;letter-spacing:0;display:flex;justify-content:center;align-self:stretch;margin-block:4px 8px}
+.split h2#split-h{justify-content:flex-start}
