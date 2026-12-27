@@ -2397,19 +2397,19 @@ body[data-page="home"] .band img{object-position:50% 46%}
 
 /* ---------- category layout: one large, three small ---------- */
 body[data-page="shop"] #shop-grid:not(.is-empty){grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 16px;max-width:980px;margin-inline:auto}
-body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justify-self:center;width:min(100%,620px)}
+body[data-page="shop"] #shop-grid>.card:first-of-type{grid-column:1/-1;justify-self:center;width:min(100%,620px)}
 @media (max-width:760px){
   body[data-page="shop"] #shop-grid:not(.is-empty){gap:26px 4px}
-  body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){width:100%}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-info{grid-template-columns:minmax(0,1fr);padding-top:8px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-add{display:none}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-name{font-size:11.5px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .card-price,#shop-grid>.card:not(:nth-of-type(4n+1)) .was{font-size:12px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box{font-size:9.5px;padding:2px 4px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box b{font-size:12px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale{width:34px;height:34px;top:5px;inset-inline-start:5px;font-size:10px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale i{font-size:9px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .wish{transform:scale(.78);transform-origin:top left}
+  body[data-page="shop"] #shop-grid>.card:first-of-type{width:100%}
+  #shop-grid>.card:not(:first-of-type) .card-info{grid-template-columns:minmax(0,1fr);padding-top:8px}
+  #shop-grid>.card:not(:first-of-type) .card-add{display:none}
+  #shop-grid>.card:not(:first-of-type) .card-name{font-size:11.5px}
+  #shop-grid>.card:not(:first-of-type) .card-price,#shop-grid>.card:not(:first-of-type) .was{font-size:12px}
+  #shop-grid>.card:not(:first-of-type) .sale-box{font-size:9.5px;padding:2px 4px}
+  #shop-grid>.card:not(:first-of-type) .sale-box b{font-size:12px}
+  #shop-grid>.card:not(:first-of-type) .badge.sale{width:34px;height:34px;top:5px;inset-inline-start:5px;font-size:10px}
+  #shop-grid>.card:not(:first-of-type) .badge.sale i{font-size:9px}
+  #shop-grid>.card:not(:first-of-type) .wish{transform:scale(.78);transform-origin:top left}
 }
 
 /* smaller cart suggestions, so they stay secondary to the cart items */
@@ -2437,9 +2437,9 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
 .card .badge.sale{width:36px;height:36px;font-size:10.5px}
 .card .badge.sale i{font-size:9.5px}
 @media (max-width:760px){
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box{flex-direction:column;align-items:flex-start;gap:0;font-size:9px;line-height:1.45;padding:1px 4px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .sale-box b{font-size:11px}
-  #shop-grid>.card:not(:nth-of-type(4n+1)) .badge.sale{width:30px;height:30px;font-size:9px}
+  #shop-grid>.card:not(:first-of-type) .sale-box{flex-direction:column;align-items:flex-start;gap:0;font-size:9px;line-height:1.45;padding:1px 4px}
+  #shop-grid>.card:not(:first-of-type) .sale-box b{font-size:11px}
+  #shop-grid>.card:not(:first-of-type) .badge.sale{width:30px;height:30px;font-size:9px}
   .row-scroll .sale-box{flex-direction:column;align-items:flex-start;gap:0;line-height:1.5}
 }
 
@@ -2510,4 +2510,16 @@ body[data-page="shop"] #shop-grid>.card:nth-of-type(4n+1){grid-column:1/-1;justi
   body[data-page="home"] .band-copy{position:static;padding:40px}
   body[data-page="home"] .band :is(h2,p,.link,.band-kicker){color:var(--ink)}
   body[data-page="home"] .band h2{text-wrap:balance}
+}
+
+/* category: one smaller cover on desktop, then rows of three */
+@media (min-width:761px){
+  body[data-page="shop"] #shop-grid:not(.is-empty){max-width:860px}
+  body[data-page="shop"] #shop-grid>.card:first-of-type{width:min(380px,100%)}
+}
+.duo figure>a{display:block;width:100%;height:100%}
+
+/* the two pictures under the hero: smaller on desktop */
+@media (min-width:761px){
+  body[data-page="home"] .duo{max-width:min(740px,96vh);margin-inline:auto}
 }

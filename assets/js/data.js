@@ -32,6 +32,9 @@ window.ELIANA = {
     all:     { name: "כל הפריטים", desc: "כל מה שיש כרגע בחנות, במקום אחד.", img: "assets/img/dress-beige-front.webp" }
   },
   products: [
+    // the two dresses photographed on the home page. DEMO name, price and stock: replace with the real ones.
+    { id: "e1", name: "שמלת מקסי זית", cat: "dresses", subs: ["maxi", "everyday"], isNew: false, rank: 90, sku: "EL-E001", price: 389, color: { name: "זית", hex: "#7a7452" }, images: ["assets/img/life-olive-crop.webp"], stock: { XS: 2, S: 3, M: 3, L: 2, XL: 1 }, desc: "שמלת מקסי בגוון זית עם שרוולים ארוכים." },
+    { id: "e2", name: "שמלה מודפסת צבעונית", cat: "dresses", subs: ["maxi", "everyday"], isNew: false, rank: 91, sku: "EL-E002", price: 349, color: { name: "צבעוני", hex: "#a8457a" }, images: ["assets/img/life-hands.webp"], stock: { XS: 2, S: 3, M: 3, L: 2, XL: 1 }, desc: "שמלה מודפסת בגוונים עזים, שרוול ארוך." },
     { id: "k1", name: "שמלת קורדרוי מודפסת", cat: "dresses", subs: ["midi", "everyday"], isNew: true, rank: 1, sku: "EL-271247",
       price: 292, oldPrice: 389, color: { name: "חום", hex: "#6b5232" }, images: ["assets/img/dress-brown-front.webp", "assets/img/dress-brown-back.webp"],
       colors: [
