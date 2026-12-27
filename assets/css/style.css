@@ -2600,3 +2600,10 @@ body[data-page="home"] #row-new>*{width:auto;min-width:0;flex:none}
   .band .band-btn{padding:11px 30px}
 }
 .band .band-lead,body[data-page="home"] .band .band-lead,.band .band-btn{font-weight:200}
+
+/* account page: lighter title, shorter fields, smaller floating buttons on phone */
+body[data-page="account"] .page-head h1{font-size:clamp(28px,3vw,38px);font-weight:300;letter-spacing:.04em}
+body[data-page="account"] .panel h2,body[data-page="account"] .panel h3{font-weight:300}
+body[data-page="account"] .panel input{min-height:44px;height:44px}
+body[data-page="account"] .btn-block{min-height:46px;font-weight:300}
+@media(max-width:760px){body[data-page="account"] :is(.a11y-btn,.wa-fab){scale:.8}}
