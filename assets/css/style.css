@@ -2624,3 +2624,13 @@ body:not([data-page="home"]):not([data-page="product"]) main h2{font-weight:300}
 .btn,.band-btn{font-weight:300}
 /* the two handwriting titles share one size */
 .split h2#split-h,.band h2#story-h,body[data-page="home"] .band h2#story-h{font-size:clamp(46px,4.6vw,66px)}
+
+/* five-line story */
+.band .band-lead,body[data-page="home"] .band .band-lead{font-size:clamp(16px,1.25vw,19px);line-height:1.9;text-wrap:wrap}
+@media(max-width:980px){
+  .band,body[data-page="home"] .band{aspect-ratio:4/6.4}
+  .band::after{background:linear-gradient(to top,rgba(30,20,18,.78) 0,rgba(30,20,18,.55) 45%,rgba(30,20,18,0) 68%)}
+  .band .band-copy{bottom:24px;padding-inline:12px}
+  .band h2#story-h{font-size:46px;margin-bottom:12px}
+  .band .band-lead,body[data-page="home"] .band .band-lead{font-size:15.5px;font-weight:300;line-height:1.85;margin-bottom:18px}
+}
