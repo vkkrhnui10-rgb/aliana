@@ -2599,3 +2599,4 @@ body[data-page="home"] #row-new>*{width:auto;min-width:0;flex:none}
   .band .band-lead,body[data-page="home"] .band .band-lead{font-size:17px;margin-bottom:20px}
   .band .band-btn{padding:11px 30px}
 }
+.band .band-lead,body[data-page="home"] .band .band-lead,.band .band-btn{font-weight:200}
