@@ -2576,3 +2576,8 @@ body[data-page="home"] #row-new>*{width:auto;min-width:0;flex:none}
 .band .band-kicker.hw-title,body[data-page="home"] .band .band-kicker.hw-title{font-size:clamp(46px,5vw,72px);line-height:1;letter-spacing:0;display:flex;justify-content:center;opacity:1;margin:0 0 6px}
 .hw-title .hw{display:block;max-width:100%;overflow:visible}
 .hw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* story band hierarchy: handwriting title leads, one quiet line, then the link */
+.band .band-kicker.hw-title,body[data-page="home"] .band .band-kicker.hw-title{font-size:clamp(62px,6.4vw,96px);margin:0 0 14px}
+.band h2#story-h,body[data-page="home"] .band h2#story-h{font-size:clamp(16px,1.35vw,20px);font-weight:300;letter-spacing:.03em;line-height:1.6;margin:0 0 26px}
+.band h2#story-h~p{display:none}
