@@ -2617,3 +2617,10 @@ body[data-page="account"] .btn-block{min-height:46px;font-weight:300}
 .split .split-copy p{font-size:clamp(16px,1.15vw,17px);font-weight:300;line-height:1.9;color:var(--ink);max-width:23em;margin:0 auto 10px;text-wrap:balance}
 .split .split-copy .link{align-self:center;margin-top:18px}
 .split .split-copy .orn{align-self:center;margin-inline:auto}
+
+/* one heading language across the inner pages */
+body:not([data-page="home"]):not([data-page="product"]):not([data-page="about"]):not([data-page="contact"]) main h1{font-size:clamp(30px,3.2vw,42px)!important;font-weight:300!important;letter-spacing:.04em!important;line-height:1.25}
+body:not([data-page="home"]):not([data-page="product"]) main h2{font-weight:300}
+.btn,.band-btn{font-weight:300}
+/* the two handwriting titles share one size */
+.split h2#split-h,.band h2#story-h,body[data-page="home"] .band h2#story-h{font-size:clamp(46px,4.6vw,66px)}
