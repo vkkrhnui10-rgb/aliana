@@ -129,11 +129,9 @@
 
   /* ---------- header & footer ---------- */
   var NAV = [
-    { k: "new", label: "חדש באתר", href: "shop.html?c=new" },
     { k: "dresses", label: "שמלות" },
     { k: "skirts", label: "חצאיות" },
     { k: "shirts", label: "חולצות" },
-    { k: "all", label: "כל הפריטים", href: "shop.html?c=all" },
     { k: "brand", label: "הסיפור שלנו", links: [["אודות", "about.html"], ["מגזין", "blog.html"], ["מדריכים ומידע שימושי", "guides.html"], ["כרטיס מתנה", "gift-card.html"], ["צור קשר", "contact.html"]], mood: "assets/img/maxi-plaid-front.webp" }
   ];
   function subLinks(n) {
@@ -292,7 +290,7 @@
   function buildVocab() {
     var v = [];
     Object.keys(D.categories).forEach(function (k) {
-      var c = D.categories[k]; v.push({ t: c.name, u: "shop.html?c=" + k, w: 3 });
+      if (k === "new" || k === "all") return; var c = D.categories[k]; v.push({ t: c.name, u: "shop.html?c=" + k, w: 3 });
       if (c.subs) Object.keys(c.subs).forEach(function (s) { v.push({ t: subTitle(c, s), u: "shop.html?c=" + k + "&s=" + s, w: 2 }); });
     });
     D.products.forEach(function (p) { v.push({ t: p.name, u: "product.html?id=" + p.id, w: 1 }); });
@@ -472,7 +470,7 @@
     $("#crumb-cur").textContent = qs ? "חיפוש" : cat.name;
     var links = [];
     if (cat.subs) { links.push(["הכל", "shop.html?c=" + c, !s]); Object.keys(cat.subs).forEach(function (k) { links.push([cat.subs[k], "shop.html?c=" + c + "&s=" + k, s === k]); }); }
-    else ["new", "dresses", "skirts", "shirts", "all"].forEach(function (k) { links.push([D.categories[k].name, "shop.html?c=" + k, k === c]); });
+    else ["dresses", "skirts", "shirts"].forEach(function (k) { links.push([D.categories[k].name, "shop.html?c=" + k, k === c]); });
     var lh = links.map(function (l) { return '<a href="' + l[1] + '"' + (l[2] ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("");
     $("#subnav").innerHTML = lh;
     // phones: tune the gap so the last visible link is cut in half, which shows the row scrolls
