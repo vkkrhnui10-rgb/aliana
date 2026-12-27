@@ -2559,3 +2559,8 @@ body[data-page="home"] .band{margin-bottom:clamp(44px,6vw,80px)}
   body[data-page="home"] .split-media{height:auto;aspect-ratio:4/5;max-height:none}
   body[data-page="home"] .band{width:82%;max-width:none}
 }
+
+/* new arrivals on the home page: same width as the pictures */
+@media (min-width:761px){
+  body[data-page="home"] .news-sec{max-width:none;width:82%;padding-inline:0;margin-inline:auto}
+}
