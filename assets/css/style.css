@@ -2536,8 +2536,8 @@ body[data-page="home"] .band{margin-bottom:clamp(44px,6vw,80px)}
 }
 
 /* accessibility button and panel in the site's language */
-.a11y-btn{width:48px;height:48px;background:#f8f3ee;color:var(--rose);border:1px solid var(--rose);box-shadow:0 0 0 3px #fff,0 8px 20px -8px rgba(47,36,34,.45);opacity:1;transition:background .25s,color .25s,transform .25s}
-.a11y-btn:hover{background:var(--rose);color:#fff;transform:translateY(-2px)}
+.a11y-btn{width:48px;height:48px;background:var(--ink);color:#fff;border:1px solid var(--ink);box-shadow:0 0 0 3px #fff,0 8px 20px -8px rgba(47,36,34,.45);opacity:1;transition:background .25s,color .25s,transform .25s}
+.a11y-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose);transform:translateY(-2px)}
 .a11y-panel{bottom:62px;border-color:var(--line);border-top:2px solid var(--rose);background:#fffdfb;padding:18px}
 .a11y-top b{font-weight:400;letter-spacing:.08em}
 .a11y-grid button{border-color:var(--line);font-weight:300}
