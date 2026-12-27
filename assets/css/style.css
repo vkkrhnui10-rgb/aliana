@@ -2571,3 +2571,8 @@ body[data-page="home"] #row-new>*{width:auto;min-width:0;flex:none}
 @media (max-width:760px){
   body[data-page="home"] #row-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4px}
 }
+
+/* story heading drawn in the OH Uriah Mash handwriting face (outlines, designer: Shana Kopel, Ot.Hayim project) */
+.band h2.hw-title,body[data-page="home"] .band h2.hw-title{font-size:clamp(38px,4.6vw,66px);line-height:1;display:flex;flex-direction:column;align-items:center;gap:.04em;margin:2px 0}
+.hw-title .hw{display:block;max-width:100%;overflow:visible;stroke:currentColor;stroke-width:6}
+.hw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
