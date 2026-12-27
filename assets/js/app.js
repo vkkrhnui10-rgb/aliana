@@ -436,7 +436,8 @@
   function fill(sel, list) { var el = $(sel); if (el) el.innerHTML = list.map(card).join(""); }
   function home() {
     var news = D.products.filter(function (p) { return p.isNew; });
-    fill("#row-new", news.slice(0, 4));
+    // mostly full-price items, with at most one sale item
+    fill("#row-new", news.filter(function (p) { return !p.oldPrice; }).slice(0, 3).concat(news.filter(function (p) { return p.oldPrice; })).slice(0, 4));
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));
     fill("#pair", D.products.slice(0, 2));
     (function () {
