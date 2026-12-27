@@ -895,7 +895,7 @@
   function setSize(n) { ["a11y-t1", "a11y-t2", "a11y-t3"].forEach(function (c) { root.classList.remove(c); }); if (n > 0) root.classList.add("a11y-t" + n); save(); sync(); }
   var w = document.createElement("div"); w.className = "a11y-w";
   var b = document.createElement("button"); b.type = "button"; b.className = "a11y-btn"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "a11y-panel"); b.setAttribute("aria-label", "תפריט נגישות");
-  b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="1.9"/><path d="M5 8.4c4.6 1.2 9.4 1.2 14 0M12 9.6v4.6m0 0-3.2 6m3.2-6 3.2 6"/></svg>';
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.3" r="1.7" fill="currentColor"/><path d="M4.6 8.2c2.4.9 4.9 1.4 7.4 1.4s5-.5 7.4-1.4M12 9.6v5M12 14.6l-3.4 6.6M12 14.6l3.4 6.6"/></svg>';
   var pn = document.createElement("div"); pn.id = "a11y-panel"; pn.className = "a11y-panel"; pn.hidden = true; pn.setAttribute("role", "dialog"); pn.setAttribute("aria-label", "תפריט נגישות");
   var h = '<div class="a11y-top"><b>נגישות</b><button type="button" class="a11y-x" data-a="close" aria-label="סגירת תפריט הנגישות">×</button></div><div class="a11y-grid">' +
     '<button type="button" data-a="inc">הגדלת טקסט <span aria-hidden="true">A+</span></button><button type="button" data-a="dec">הקטנת טקסט <span aria-hidden="true">A−</span></button>';
