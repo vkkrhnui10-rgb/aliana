@@ -2523,3 +2523,7 @@ body[data-page="shop"] #shop-grid>.card:first-of-type{grid-column:1/-1;justify-s
 @media (min-width:761px){
   body[data-page="home"] .duo{max-width:min(740px,96vh);margin-inline:auto}
 }
+
+/* breathing room between the story and the club */
+body[data-page="home"] .band{margin-bottom:clamp(44px,6vw,80px)}
+.band h2{text-wrap:balance}
