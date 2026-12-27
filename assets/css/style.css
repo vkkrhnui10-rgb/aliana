@@ -2611,3 +2611,9 @@ body[data-page="account"] .btn-block{min-height:46px;font-weight:300}
 /* made-for-you title in the handwriting face */
 .split h2#split-h{font-size:clamp(42px,3.8vw,62px);line-height:1;letter-spacing:0;display:flex;justify-content:center;align-self:stretch;margin-block:4px 8px}
 .split h2#split-h{justify-content:flex-start}
+/* made-for-you: centred, readable running text */
+.split .split-copy{align-items:center;text-align:center}
+.split h2#split-h{justify-content:center;margin-block:8px 14px}
+.split .split-copy p{font-size:clamp(16px,1.15vw,17px);font-weight:300;line-height:1.9;color:var(--ink);max-width:23em;margin:0 auto 10px;text-wrap:balance}
+.split .split-copy .link{align-self:center;margin-top:18px}
+.split .split-copy .orn{align-self:center;margin-inline:auto}
