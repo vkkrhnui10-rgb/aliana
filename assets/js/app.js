@@ -423,7 +423,7 @@
       '<img class="main' + (two ? "" : " solo") + '" src="' + p.images[0] + '" srcset="' + sm(p.images[0]) + ' 480w, ' + p.images[0] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="' + esc(p.name) + '" loading="lazy" width="320" height="480">' +
       (two ? '<img class="alt" src="' + p.images[1] + '" srcset="' + sm(p.images[1]) + ' 480w, ' + p.images[1] + ' 1000w" sizes="(max-width:980px) 50vw, 25vw" decoding="async" alt="" loading="lazy" width="320" height="480">' : "") +
       '<button class="wish' + (wishGet().indexOf(String(p.id)) > -1 ? " on" : "") + '" type="button" data-wish="' + p.id + '" aria-pressed="' + (wishGet().indexOf(String(p.id)) > -1) + '" aria-label="שמירה למועדפים: ' + esc(p.name) + '">' + ic("heart") + "</button>" +
-      (out ? '<span class="badge out">אזל</span>' : p.oldPrice ? '<span class="badge sale"><i>SALE</i>-' + Math.round((1 - p.price / p.oldPrice) * 100) + '%</span>' : p.isNew ? '<span class="badge">NEW</span>' : "") + "</a>" +
+      (out ? '<span class="badge out">אזל</span>' : p.oldPrice ? "" : p.isNew ? '<span class="badge">NEW</span>' : "") + "</a>" +
       '<div class="card-info"><a class="card-name" href="product.html?id=' + p.id + '">' + esc(p.name) + "</a>" +
       (out ? "" : '<button class="card-add" type="button" data-quick="' + p.id + '" aria-label="הוספה מהירה: ' + esc(p.name) + '">' + ic("plus") + "</button>") +
       (p.oldPrice
