@@ -187,7 +187,9 @@
       li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) set(false); });
     });
     var hdr = $(".hdr");
-    addEventListener("scroll", function () { hdr.classList.toggle("scrolled", scrollY > 140); }, { passive: true });
+    var solidAt = page === "home" ? 50 : 140;
+    function onScroll() { hdr.classList.toggle("scrolled", scrollY > solidAt); }
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
   function buildFooter() {
@@ -439,7 +441,7 @@
     var strip = $("#strip");
     if (strip) {
       var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0; }); }), mix = [];
-      for (var i = 0; mix.length < 8 && i < 8; i++) by.forEach(function (l) { if (l[i] && mix.length < 8) mix.push(l[i]); });
+      for (var i = 0; mix.length < 11 && i < 11; i++) by.forEach(function (l) { if (l[i] && mix.length < 11) mix.push(l[i]); });
       strip.innerHTML = mix.map(function (p) { return '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></a>'; }).join("");
     }
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));
