@@ -437,13 +437,6 @@
     var news = D.products.filter(function (p) { return p.isNew; });
     // mostly full-price items, with at most one sale item
     fill("#row-new", news.filter(function (p) { return !p.oldPrice; }).slice(0, 3).concat(news.filter(function (p) { return p.oldPrice; })).slice(0, 4));
-    // one row of small collection pictures across the screen, no titles (client's sketch); mixes the three categories
-    var strip = $("#strip");
-    if (strip) {
-      var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0 && totalStock(p); }); }), mix = [];
-      for (var i = 0; i < 4; i++) by.forEach(function (l) { if (l[i]) mix.push(l[i]); });
-      strip.innerHTML = mix.slice(0, 11).map(function (p) { return '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></a>'; }).join("");
-    }
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));
     fill("#pair", D.products.slice(0, 2));
     (function () {
