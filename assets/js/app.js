@@ -437,12 +437,16 @@
     var news = D.products.filter(function (p) { return p.isNew; });
     // mostly full-price items, with at most one sale item
     fill("#row-new", news.filter(function (p) { return !p.oldPrice; }).slice(0, 3).concat(news.filter(function (p) { return p.oldPrice; })).slice(0, 4));
-    // small picture strip of the collection: four of each category, above that category's name
+    // the collection on the home page: four of each category under its name, at most one sale item each
     var strip = $("#strip");
-    if (strip) {
-      var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0; }).slice(0, 4); }), mix = by[0].concat(by[1], by[2]);
-      strip.innerHTML = mix.map(function (p) { return '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></a>'; }).join("");
-    }
+    if (strip) strip.innerHTML = ["dresses", "skirts", "shirts"].map(function (c) {
+      var l = D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0 && totalStock(p); });
+      var full = l.filter(function (p) { return !p.oldPrice; }), sale = l.filter(function (p) { return p.oldPrice; });
+      return '<div class="st-group"><a class="st-cat" href="shop.html?c=' + c + '">' + D.categories[c].name + '</a><div class="strip-row">' + full.slice(0, 3).concat(sale.slice(0, 1), full.slice(3), sale.slice(1)).slice(0, 4).map(function (p) {
+        return '<a href="product.html?id=' + p.id + '"><span class="st-pic"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></span><span class="st-name">' + esc(p.name) + '</span><span class="st-price">' +
+          (p.oldPrice ? '<s><span class="sr-only">מחיר קודם </span>' + money(p.oldPrice) + '</s> <b><span class="sr-only">מחיר מבצע </span>' + money(p.price) + "</b>" : money(p.price)) + "</span></a>";
+      }).join("") + "</div></div>";
+    }).join("");
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));
     fill("#pair", D.products.slice(0, 2));
     (function () {

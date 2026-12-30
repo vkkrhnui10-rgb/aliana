@@ -2645,19 +2645,6 @@ body[data-page="home"] main .trio img{object-position:50% 40%}
 .say{padding:clamp(44px,5.5vw,84px) var(--pad)}
 .say .hw-title{margin:0;display:flex;justify-content:center;color:var(--ink);line-height:1;font-size:clamp(38px,4vw,58px)}
 body[data-page="home"] main .split{margin-top:0}
-/* small picture strip of the collection */
-.strip{margin-top:clamp(44px,5.5vw,84px);margin-bottom:clamp(44px,5.5vw,84px)}
-.strip-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.strip-row a{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--linen)}
-.strip-row img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-@media(hover:hover){.strip-row a:hover img{transform:scale(1.04)}}
-.strip-row a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-@media(max-width:760px){
-  .strip-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:28.5vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
-  .strip-row::-webkit-scrollbar{display:none}
-  .strip-row a{scroll-snap-align:start}
-}
-
 /* home: the picture fills the screen behind a clear header; on scroll the logo row slides up and the menu turns solid */
 body[data-page="home"]{--hdr-h:calc(var(--logo-row) + var(--nav-row))}
 body[data-page="home"] .topbar{position:sticky;top:0;z-index:51}
@@ -2678,14 +2665,29 @@ body[data-page="home"] main .lhero .lh-pics::after{background:linear-gradient(to
 /* sketch: ornament under the sentence, denser full-width strip */
 .say{display:flex;flex-direction:column;align-items:center;gap:26px}
 .say .orn{width:40px;height:40px}
-.strip-row{grid-template-columns:repeat(11,minmax(0,1fr));gap:0}
-@media(max-width:760px){.strip-row{grid-template-columns:none}}
-/* category names under the strip */
-.strip-cats{display:flex;justify-content:center;gap:clamp(30px,5vw,76px);padding:22px var(--pad) 0}
-.strip-cats a{font-size:clamp(17px,1.35vw,20px);font-weight:300;letter-spacing:.04em;color:var(--ink);padding:8px 2px;border-bottom:1px solid transparent;transition:border-color .25s}
-.strip-cats a:hover,.strip-cats a:focus-visible{border-bottom-color:currentColor}
-/* strip: four pictures per category, each name centred under its own four */
-@media(min-width:761px){
-  .strip-row{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .strip-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-inline:0;justify-items:center}
+/* the collection: three categories side by side on desktop, one row each on phone; name above its own pictures */
+.strip{margin-block:clamp(44px,5.5vw,84px)}
+.strip-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-cat{display:block;width:max-content;margin:0 auto 14px;padding:6px 2px;font-size:clamp(19px,1.5vw,22px);font-weight:300;letter-spacing:.04em;color:var(--ink);border-bottom:1px solid transparent;transition:border-color .25s}
+.st-cat:hover,.st-cat:focus-visible{border-bottom-color:currentColor}
+.strip-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip-row a{display:block;color:var(--ink);text-align:center}
+.st-pic{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--linen)}
+.st-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.strip-row a:hover img{transform:scale(1.04)}}
+.st-name,.st-price{display:block;padding-inline:6px;font-size:13px;line-height:1.4;font-weight:300;text-wrap:balance}
+.st-name{padding-top:10px}
+.st-price{padding-top:3px}
+.st-price s{color:#75665f}
+.st-price b{font-weight:500;color:#b3211b}
+.strip-all{display:flex;justify-content:center;padding-top:34px}
+.strip-all .band-btn{display:inline-block;padding:13px 38px;border:1px solid var(--ink);font-size:14px;letter-spacing:.08em;color:var(--ink);transition:background .25s,color .25s}
+.strip-all .band-btn:hover,.strip-all .band-btn:focus-visible{background:var(--ink);color:#fff}
+@media(max-width:760px){
+  .strip-groups{grid-template-columns:minmax(0,1fr);gap:34px}
+  .st-cat{margin:0 var(--pad) 10px}
+  .strip-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:30.5vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
+  .strip-row::-webkit-scrollbar{display:none}
+  .strip-row a{scroll-snap-align:start}
 }
+.strip-row,.strip-row a{position:relative}
