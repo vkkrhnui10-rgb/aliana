@@ -437,11 +437,10 @@
     var news = D.products.filter(function (p) { return p.isNew; });
     // mostly full-price items, with at most one sale item
     fill("#row-new", news.filter(function (p) { return !p.oldPrice; }).slice(0, 3).concat(news.filter(function (p) { return p.oldPrice; })).slice(0, 4));
-    // small picture strip of the collection: alternates between the three categories
+    // small picture strip of the collection: four of each category, above that category's name
     var strip = $("#strip");
     if (strip) {
-      var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0; }); }), mix = [];
-      for (var i = 0; mix.length < 11 && i < 11; i++) by.forEach(function (l) { if (l[i] && mix.length < 11) mix.push(l[i]); });
+      var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0; }).slice(0, 4); }), mix = by[0].concat(by[1], by[2]);
       strip.innerHTML = mix.map(function (p) { return '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></a>'; }).join("");
     }
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));

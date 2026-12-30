@@ -2684,3 +2684,8 @@ body[data-page="home"] main .lhero .lh-pics::after{background:linear-gradient(to
 .strip-cats{display:flex;justify-content:center;gap:clamp(30px,5vw,76px);padding:22px var(--pad) 0}
 .strip-cats a{font-size:clamp(17px,1.35vw,20px);font-weight:300;letter-spacing:.04em;color:var(--ink);padding:8px 2px;border-bottom:1px solid transparent;transition:border-color .25s}
 .strip-cats a:hover,.strip-cats a:focus-visible{border-bottom-color:currentColor}
+/* strip: four pictures per category, each name centred under its own four */
+@media(min-width:761px){
+  .strip-row{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .strip-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-inline:0;justify-items:center}
+}
