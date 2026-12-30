@@ -195,7 +195,6 @@
       return '<details class="col" open><summary><h2>' + title + "</h2>" + ic("plus", "icon-sm") + "</summary><ul>" + links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("") + "</ul></details>";
     };
     var f = '<footer class="ftr"><div class="wrap"><div class="ftr-top"><div class="ftr-brand"><img src="assets/brand/logo-color.svg" alt="Eliana" width="130" height="40">' +
-      "<p>אופנה. אצילית. ייחודית.</p>" +
       '<ul class="ftr-contact"><li><a href="tel:0543435377">054-3435377</a></li><li><a href="mailto:gefencohen.art@gmail.com">gefencohen.art@gmail.com</a></li></ul>' +
       '<div class="social"><a href="https://wa.me/972543435377" aria-label="וואטסאפ" target="_blank" rel="noopener">' + ic("b-wa") + "</a>" +
       '<a href="#" data-social="instagram" aria-label="אינסטגרם">' + ic("b-ig") + '</a><a href="#" data-social="facebook" aria-label="פייסבוק">' + ic("b-fb") + "</a></div></div>" +
@@ -436,6 +435,13 @@
     var news = D.products.filter(function (p) { return p.isNew; });
     // mostly full-price items, with at most one sale item
     fill("#row-new", news.filter(function (p) { return !p.oldPrice; }).slice(0, 3).concat(news.filter(function (p) { return p.oldPrice; })).slice(0, 4));
+    // small picture strip of the collection: alternates between the three categories
+    var strip = $("#strip");
+    if (strip) {
+      var by = ["dresses", "skirts", "shirts"].map(function (c) { return D.products.filter(function (p) { return p.cat === c && ["e1", "e2"].indexOf(p.id) < 0; }); }), mix = [];
+      for (var i = 0; mix.length < 8 && i < 8; i++) by.forEach(function (l) { if (l[i] && mix.length < 8) mix.push(l[i]); });
+      strip.innerHTML = mix.map(function (p) { return '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + p.images[0] + '" alt="" loading="lazy" decoding="async"></a>'; }).join("");
+    }
     fill("#row-dresses", ["k1", "k2", "k3", "w271111"].map(byId).filter(Boolean));
     fill("#pair", D.products.slice(0, 2));
     (function () {
