@@ -2667,7 +2667,7 @@ body[data-page="home"] main .lhero .lh-pics::after{background:linear-gradient(to
 .say .orn{width:40px;height:40px}
 /* one row of small collection pictures, edge to edge, touching */
 .strip{margin-block:clamp(44px,5.5vw,84px)}
-.strip-row{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.strip-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
 .strip-row a{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--linen)}
 .strip-row img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){.strip-row a:hover img{transform:scale(1.04)}}
