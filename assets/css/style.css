@@ -2678,3 +2678,12 @@ body[data-page="home"] main .club h2.club-title{position:static;width:auto;heigh
 /* club title in a Latin face that matches the logo's thin and thick strokes (Italiana, OFL) */
 @font-face{font-family:"Italiana";src:url("../fonts/italiana.woff2") format("woff2");font-weight:400;font-display:swap}
 body[data-page="home"] main .club h2.club-title{font-family:"Italiana","Noto Sans Hebrew",serif;font-weight:400;font-size:clamp(36px,3.4vw,50px);letter-spacing:.1em;line-height:1.1;margin-bottom:18px}
+/* product page: floating buttons stay in the corner; they step up only while the buy bar is showing */
+body[data-page="product"] .wa-fab{bottom:14px;transition:bottom .35s ease,transform .25s}
+body[data-page="product"] .a11y-w{bottom:14px;transition:bottom .35s ease}
+@media(max-width:980px){
+  body[data-page="product"] .wa-fab{width:44px;height:44px;left:14px}
+  body[data-page="product"] .wa-fab svg{width:23px;height:23px}
+  body[data-page="product"] .a11y-btn{width:44px;height:44px}
+  body[data-page="product"]:has(.sticky-buy.on) :is(.wa-fab,.a11y-w){bottom:calc(80px + env(safe-area-inset-bottom))}
+}
