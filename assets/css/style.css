@@ -2673,3 +2673,5 @@ html.anim .rv.rv-img img:first-child{opacity:1;transform:none;transition:none}
 body[data-page="home"] main .cats-sec{margin-block:0;padding-block:clamp(44px,5.5vw,84px)}
 @media(prefers-reduced-motion:reduce){html.anim .rv:not(.rv-pic){opacity:1;transform:none;transition:none}}
 body[data-page="home"] main>section{content-visibility:visible}
+/* club title */
+body[data-page="home"] main .club h2.club-title{position:static;width:auto;height:auto;margin:0 0 16px;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:clamp(26px,2.5vw,36px);font-weight:300;letter-spacing:.14em;line-height:1.25;color:#fff}
