@@ -793,10 +793,23 @@
     var step = box.clientWidth * 0.6 * parseInt(btn.getAttribute("data-scr"), 10);
     box.scrollBy({ left: step, behavior: reduced() ? "auto" : "smooth" });
   });
+  // text blocks are watched as one: a shifted last line can sit outside its clipped section and never be seen
+  var groups = ".say, .split-copy, .band-copy";
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); $$(":scope > .rv", e.target).forEach(function (c) { if (e.target.matches(groups)) c.classList.add("in"); }); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  function reveal() { $$("main .sec-head, main .split-copy, main .club > *, main .page-head, main .row-scroll, main .cats-wrap, main .grid > .shop-empty, .ftr-top").forEach(function (el) { if (!el.classList.contains("rv")) el.classList.add("rv"); }); $$(".rv:not(.in)").forEach(function (el, i) { if (io) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); } else el.classList.add("in"); }); }
+  // every block rises into place while scrolling; neighbours follow one another
+  function reveal() {
+    var q = "main .sec-head, main .page-head, main .row-scroll, main .cats-wrap, main .grid > .shop-empty, main .club > *, .ftr-top";
+    q += page === "home" ? ", main .say > *, main .split-media, main .split-copy > *, main .band, main .band-copy > *, main .service > li" : ", main .split-copy";
+    $$(q).forEach(function (el) { el.classList.add("rv"); });
+    var seen = [], count = [];
+    $$(".rv:not(.in)").forEach(function (el) {
+      if (!io) return el.classList.add("in");
+      var k = seen.indexOf(el.parentNode); if (k < 0) { k = seen.push(el.parentNode) - 1; count[k] = 0; }
+      el.style.transitionDelay = (count[k]++ % 4) * 120 + "ms"; io.observe(page === "home" && el.parentNode.matches(groups) ? el.parentNode : el);
+    });
+  }
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {

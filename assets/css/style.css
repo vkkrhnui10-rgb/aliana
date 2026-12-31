@@ -2665,15 +2665,11 @@ body[data-page="home"] main .lhero .lh-pics::after{background:linear-gradient(to
 /* sketch: ornament under the sentence, denser full-width strip */
 .say{display:flex;flex-direction:column;align-items:center;gap:26px}
 .say .orn{width:40px;height:40px}
-/* one row of small collection pictures, edge to edge, touching */
-.strip{margin-block:clamp(44px,5.5vw,84px)}
-.strip-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
-.strip-row a{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--linen)}
-.strip-row img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-@media(hover:hover){.strip-row a:hover img{transform:scale(1.04)}}
-.strip-row a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-@media(max-width:760px){
-  .strip-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:28.5vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
-  .strip-row::-webkit-scrollbar{display:none}
-  .strip-row a{scroll-snap-align:start}
-}
+
+/* scroll animation: a clear rise from below */
+html.anim .rv:not(.rv-pic){opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.15s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.in:not(.rv-pic){opacity:1;transform:none}
+html.anim .rv.rv-img img:first-child{opacity:1;transform:none;transition:none}
+body[data-page="home"] main .cats-sec{margin-block:0;padding-block:clamp(44px,5.5vw,84px)}
+@media(prefers-reduced-motion:reduce){html.anim .rv:not(.rv-pic){opacity:1;transform:none;transition:none}}
+body[data-page="home"] main>section{content-visibility:visible}
