@@ -2675,3 +2675,6 @@ body[data-page="home"] main .cats-sec{margin-block:0;padding-block:clamp(44px,5.
 body[data-page="home"] main>section{content-visibility:visible}
 /* club title */
 body[data-page="home"] main .club h2.club-title{position:static;width:auto;height:auto;margin:0 0 16px;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:clamp(26px,2.5vw,36px);font-weight:300;letter-spacing:.14em;line-height:1.25;color:#fff}
+/* club title in a Latin face that matches the logo's thin and thick strokes (Italiana, OFL) */
+@font-face{font-family:"Italiana";src:url("../fonts/italiana.woff2") format("woff2");font-weight:400;font-display:swap}
+body[data-page="home"] main .club h2.club-title{font-family:"Italiana","Noto Sans Hebrew",serif;font-weight:400;font-size:clamp(36px,3.4vw,50px);letter-spacing:.1em;line-height:1.1;margin-bottom:18px}
